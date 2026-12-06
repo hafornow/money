@@ -224,7 +224,7 @@ body{
 .trow .tname span{display:block;font-size:8.5px;color:#8d84ac;margin-top:3px;line-height:1.4;}
 .trow .tnum{text-align:right;min-width:56px;}
 .trow .tnum b{font-size:12.5px;color:var(--gold);}
-.trow .tnum em{display:block;font-style:normal;font-size:8.5px;color:#ff5c72;margin-top:2px;}
+.trow .tnum em{display:block;font-style:normal;font-size:9.5px;color:#ff8a9c;margin-top:2px;letter-spacing:.5px;}
 .trow .tnum em.ok{color:#6ee7a8;}
 .mrow{display:flex;justify-content:space-between;font-size:10.5px;padding:4px 0;color:#b3a8d2;}
 .mrow b{color:var(--gold);font-size:11.5px;}
@@ -498,21 +498,21 @@ var TRACKS = {
   bond: {
     key:"bond", name:"债券基金", tag:"稳健", col:"#6ee7a8",
     rate0:0.045, cap:0.34, gain:0.024,
-    riskK:0,    riskBase:9, riskCap:0, loss:1,
+    riskCap:0,    riskPow:1.0, loss:1,
     bull:0,     bullMul:1,
     desc:"闭眼吃利息。几乎不会亏，也几乎不会暴富。"
   },
   re: {
     key:"re", name:"房产盘", tag:"成长", col:"#63d7ff",
     rate0:0.07, cap:0.50, gain:0.048,
-    riskK:0.30, riskBase:0.35, riskCap:0.10, loss:0.60,
+    riskCap:0.13, riskPow:1.1, loss:0.60,
     bull:0.07,  bullMul:1.30,
     desc:"地段就是命。政策一松，价格就飞。"
   },
   coin: {
     key:"coin", name:"币圈合约", tag:"激进", col:"#ff9d2e",
     rate0:0.12, cap:0.56, gain:0.062,
-    riskK:0.45, riskBase:0.20, riskCap:0.24, loss:0.38,
+    riskCap:0.22, riskPow:1.0, loss:0.38,
     bull:0.14,  bullMul:1.70,
     desc:"一夜三倍，也一夜归零。别问，问就是信仰。"
   }
@@ -1107,7 +1107,7 @@ function renderTracks(){
   TRACK_KEYS.forEach(function(k){
     var T = TRACKS[k], c = S.inv.tracks[k];
     var on = S.inv.active === k;
-    var risk = !T.riskK ? 0 : Math.min(T.riskCap, Math.max(0, (c.rate - T.riskBase) * T.riskK));
+    var risk = riskOf(T, c);
     html += '<div class="trow' + (on ? ' on' : '') + '" data-track="' + k + '">';
     html += '<div class="tname"><b>' + T.name + '<i>' + T.tag + '</i></b><span>' + T.desc + '</span></div>';
     html += '<div class="tnum"><b style="color:' + T.col + '">+' + Math.round(c.rate*100) + '%</b>';
@@ -1144,10 +1144,20 @@ function comboMul(){ return 1 + Math.min(S.combo, TUNE.comboCap) * TUNE.comboGai
 function trk(){ return TRACKS[S.inv.active]; }
 function slot(){ return S.inv.tracks[S.inv.active]; }
 
+/* 风险 = 你在这条赛道上从起步价推到上限的进度 × 赛道上限风险
+   p=0 刚起步，p=1 利率打满；债券 riskCap 为 0，永不崩盘。
+   有风险的赛道自带一点底噪（riskFloor），不是 0 起跳 */
+function riskOf(T, c){
+  if(!T.riskCap) return 0;
+  var span = T.cap - T.rate0;
+  if(span <= 0) return 0;
+  var p = clamp((c.rate - T.rate0) / span, 0, 1);
+  var k = (T.riskFloor == null ? 0.15 : T.riskFloor);
+  return T.riskCap * (k + (1 - k) * Math.pow(p, T.riskPow == null ? 1 : T.riskPow));
+}
+
 function crashRisk(){
-  var T = trk(), c = slot();
-  if(!T.riskK) return 0;
-  return Math.min(T.riskCap, Math.max(0, (c.rate - T.riskBase) * T.riskK));
+  return riskOf(trk(), slot());
 }
 
 /* --- 欠款 --- */
