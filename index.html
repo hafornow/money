@@ -229,6 +229,84 @@ body{
 .mrow{display:flex;justify-content:space-between;font-size:10.5px;padding:4px 0;color:#b3a8d2;}
 .mrow b{color:var(--gold);font-size:11.5px;}
 .invBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;}
+#bWait,#bCashOut{display:block;width:100%;margin-top:6px;letter-spacing:2px;}
+#bWait{font-size:12px;padding:9px 2px;}
+#bWait:active,#bCashOut:active{transform:translateY(2px);}
+
+/* ---------- 交易终端 ---------- */
+#posRow{display:none;margin-top:5px;font-size:9px;letter-spacing:.5px;
+  background:rgba(255,157,46,.09);border-left:3px solid #ff9d2e;padding:3px 6px;color:#ffc98a;
+  justify-content:space-between;gap:6px;}
+#posRow.on{display:flex;}
+#posRow.warn{background:rgba(255,92,114,.15);border-left-color:#ff5c72;color:#ffb3bd;
+  animation:blink .55s steps(2) infinite;}
+
+#chartBox{position:relative;background:#07060f;border:2px solid #2b2449;margin-bottom:5px;
+  padding:3px 3px 0;overflow:hidden;}
+#mktChart{display:block;width:100%;height:84px;}
+#mkFlash{position:absolute;left:0;right:0;top:24px;text-align:center;font-size:24px;font-weight:bold;
+  letter-spacing:2px;opacity:0;pointer-events:none;text-shadow:3px 3px 0 #000;z-index:3;}
+#mkFlash.on{animation:mkf .75s ease-out;}
+@keyframes mkf{
+  0%{opacity:0;transform:scale(.5);}
+  18%{opacity:1;transform:scale(1.2);}
+  52%{opacity:1;transform:scale(1);}
+  100%{opacity:0;transform:scale(1.04) translateY(-16px);}
+}
+#chartInfo{display:flex;align-items:baseline;gap:7px;padding:2px 4px 3px;}
+#chPx{font-size:15px;color:#f2e7cd;letter-spacing:1px;}
+#chChg{font-size:10.5px;letter-spacing:1px;}
+#chTag{margin-left:auto;font-size:8px;color:#5f5779;letter-spacing:1px;}
+
+.mkTrend{font-size:9.5px;letter-spacing:1px;margin-bottom:6px;padding:4px 6px;
+  background:#0d0b1c;border-left:3px solid #4b4380;color:#b3a8d2;}
+.mkTrend.up{border-left-color:#ff5c72;color:#ffb3bd;}
+.mkTrend.dn{border-left-color:#6ee7a8;color:#a9f0c9;}
+
+.chipRow{display:flex;gap:5px;margin-bottom:6px;}
+.chip{flex:1;font-family:inherit;cursor:pointer;text-align:center;font-size:11px;padding:6px 2px;
+  background:#1d1838;border:2px solid #3a3263;color:#b3a8d2;letter-spacing:1px;line-height:1.1;}
+.chip em{display:block;font-style:normal;font-size:8.5px;margin-top:3px;letter-spacing:0;}
+.chip i{font-style:normal;font-size:8px;color:#0a0814;background:#ffcf4d;padding:0 3px;
+  margin-left:3px;vertical-align:1px;}
+.chip.on{border-color:var(--gold);color:#ffe9a3;background:#2a2140;
+  box-shadow:inset 0 0 0 1px rgba(255,207,77,.3);}
+.chip:disabled{opacity:.42;cursor:default;}
+
+.levWrap{margin-bottom:6px;}
+.levHead{display:flex;justify-content:space-between;font-size:8.5px;color:#8d84ac;
+  margin-bottom:4px;letter-spacing:1px;}
+#dirRow .chip{font-size:12px;padding:5px 2px;letter-spacing:3px;}
+
+.posBox{background:#0d0b1c;border:2px solid #2b2449;padding:4px 7px 5px;margin-bottom:6px;}
+.posGrid{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;}
+.posGrid div{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:9px;color:#8d84ac;padding:2px 0;letter-spacing:.5px;}
+.posGrid b{font-size:10.5px;letter-spacing:.5px;}
+.posNote{font-size:8.5px;color:#6f678c;letter-spacing:.5px;margin-top:3px;
+  border-top:1px dashed #241f42;padding-top:3px;}
+.posRow{display:flex;justify-content:space-between;align-items:baseline;font-size:9.5px;
+  color:#8d84ac;padding:2px 0;letter-spacing:.5px;}
+.posRow b{font-size:11px;letter-spacing:.5px;}
+
+.mkLog{font-size:9px;line-height:1.6;letter-spacing:.3px;background:#07060f;
+  border:2px solid #241f42;padding:3px 6px;height:50px;overflow:hidden;margin-top:6px;
+  display:flex;flex-direction:column;justify-content:flex-end;}
+.mkLog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.achGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;}
+.achCell{height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;
+  background:#0d0b1c;border:2px solid #241f42;color:#332b57;cursor:pointer;}
+.achCell.on{border-color:#a37d20;background:#241c3f;color:var(--gold);
+  text-shadow:0 0 8px rgba(255,207,77,.6);}
+
+#toastBox{position:absolute;left:0;right:0;top:100px;z-index:66;display:flex;flex-direction:column;
+  align-items:center;gap:4px;pointer-events:none;}
+.toast{font-size:9.5px;letter-spacing:1px;padding:5px 10px;background:#2a2140;
+  border:2px solid var(--gold);color:#ffe9a3;box-shadow:0 3px 0 rgba(0,0,0,.55);
+  animation:toastIn .28s ease-out, toastOut .45s ease-in 2.15s forwards;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.9);}to{opacity:1;transform:none;}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px);}}
 
 /* ---------- OVERLAY LAYERS ---------- */
 .cover{position:absolute;inset:0;z-index:70;display:none;flex-direction:column;
@@ -356,6 +434,7 @@ body{
         <div class="stat"><span>体力</span><div class="bar"><i id="hpFill"></i></div><span class="sVal" id="hpVal">100</span></div>
         <div class="stat"><span>脸面</span><div class="bar"><i id="dpFill"></i></div><span class="sVal" id="dpVal">100</span></div>
       </div>
+      <div id="posRow"><span id="posInfo">—</span><span id="posPnl">—</span></div>
       <div id="debtRow">欠款 <b id="debtVal">0</b> <span id="debtNote">日息 1.2% · 每 4 天脸面 -1</span></div>
     </div>
 
@@ -385,6 +464,8 @@ body{
       <button class="btn mini" id="bHeal">看医生<small id="sHeal">—</small></button>
       <button class="btn mini" id="bDebt"><span id="bDebtLabel">还 债</span><small id="sDebt">—</small></button>
     </div>
+
+    <div id="toastBox"></div>
 
     <div id="panelLayer">
       <div class="panel" id="pBorrow">
@@ -416,22 +497,49 @@ body{
 
       <div class="panel" id="pInvest">
         <div class="pHead">
-          <div class="pTitle">投 资</div>
+          <div class="pTitle" id="mkTitle">币圈合约</div>
           <button class="pClose" data-close="1">返回</button>
         </div>
-        <div class="info">每做一个动作，持仓按<b>当前赛道</b>的利率复利一次。赛道越猛，利率越高，崩盘越狠。</div>
-        <div id="trackList"></div>
-        <div class="mrow"><span>当前持仓</span><b id="invVal">0</b></div>
-        <div class="mrow"><span>本回合复利</span><b id="invRate">+4%</b></div>
-        <div class="mrow"><span>本赛道加仓</span><b id="invStack">0</b></div>
-        <div class="mrow"><span>崩盘风险 / 次</span><b id="invRisk">0%</b></div>
+
+        <div id="chartBox">
+          <canvas id="mktChart" width="320" height="96"></canvas>
+          <div id="mkFlash"></div>
+          <div id="chartInfo">
+            <span id="chPx">1.000</span>
+            <span id="chChg">+0.00%</span>
+            <span id="chTag">红涨 绿跌</span>
+          </div>
+        </div>
+
+        <div class="mkTrend" id="mkTrend">震荡 · 观望</div>
+
+        <div class="chipRow" id="mkTabs"></div>
+
+        <div class="levWrap">
+          <div class="levHead"><span>杠杆</span><span id="levHint">—</span></div>
+          <div class="chipRow" id="levRow"></div>
+        </div>
+
+        <div class="chipRow" id="dirRow">
+          <button class="chip" data-dir="1">做 多</button>
+          <button class="chip" data-dir="-1">做 空</button>
+        </div>
+
+        <div class="posBox" id="posBox"></div>
+
+        <div class="info" id="invRule">价格每根 K 线动一次。杠杆放大盈亏，也把强平线拉近：
+          <b>强平价 = 建仓价 ×(1 − 1/杠杆)</b>，碰到就整仓归零。持仓每根还要付<b>资金费</b>，
+          杠杆越高越贵。</div>
+
         <div class="invBtns">
           <button class="btn small" id="bInvHalf">加仓 一半</button>
           <button class="btn small gold" id="bInvAll">梭 哈</button>
         </div>
-        <div class="invBtns" style="grid-template-columns:1fr;">
-          <button class="btn small" id="bCashOut">套 现</button>
-        </div>
+        <button class="btn small gold" id="bWait">等 一 根 K 线 ▶</button>
+        <button class="btn small" id="bCashOut">平 仓 落 袋</button>
+
+        <div class="mkLog" id="mkLog"></div>
+        <div class="achGrid" id="achGrid"></div>
       </div>
     </div>
 
@@ -484,40 +592,58 @@ function goalLabel(v){
 
 /* 数值调参表（集中管理，方便平衡） */
 var TUNE = {
-  needBase  : 90000,  // 加仓金额基准
-  needFactor: 0.8,    // 加仓金额随持仓规模的增长系数
-  minGain   : 0.10,   // 单次加仓最低利率增幅系数
   comboCap  : 20,
   comboGain : 0.08,
   debtFaceDays : 5,   // 每几天因欠款掉 1 点脸面
   debtFaceCost : 1
 };
 
-/* 三条投资赛道：利率越高越刺激，崩盘越狠 */
-var TRACKS = {
+/* ---------------------------------------------------------
+   三条投资赛道
+   爆仓不再是掷骰子，而是「价格碰到强平价」的自然结果：
+     强平价 = 建仓价 × (1 − 1/杠杆)   （做多）
+   因此杠杆越高、行情越逆，爆仓越快 —— 这是算出来的，不是抽的。
+   --------------------------------------------------------- */
+var MKTS = {
   bond: {
-    key:"bond", name:"债券基金", tag:"稳健", col:"#6ee7a8",
-    rate0:0.045, cap:0.34, gain:0.024,
-    riskCap:0,    riskPow:1.0, loss:1,
-    bull:0,     bullMul:1,
+    key:"bond", name:"债券基金", tag:"稳健", col:"#6ee7a8", safe:true,
+    vol:0.0012, drift:0.006, trend:0,
+    levs:[1], tMin:6, tMax:10, shockP:0,
+    fee:0, fund:0,
     desc:"闭眼吃利息。几乎不会亏，也几乎不会暴富。"
   },
   re: {
     key:"re", name:"房产盘", tag:"成长", col:"#63d7ff",
-    rate0:0.07, cap:0.50, gain:0.048,
-    riskCap:0.13, riskPow:1.1, loss:0.60,
-    bull:0.07,  bullMul:1.30,
+    vol:0.025, drift:0.004, trend:0.012,
+    levs:[1,2,3], tMin:5, tMax:9,
+    shockP:0.08, shockMin:0.05, shockMax:0.12,
+    fee:0.002, fund:0.0015,
     desc:"地段就是命。政策一松，价格就飞。"
   },
   coin: {
     key:"coin", name:"币圈合约", tag:"激进", col:"#ff9d2e",
-    rate0:0.12, cap:0.56, gain:0.062,
-    riskCap:0.22, riskPow:1.0, loss:0.38,
-    bull:0.14,  bullMul:1.70,
+    vol:0.050, drift:0.002, trend:0.022,
+    levs:[1,3,10,50], tMin:3, tMax:7,
+    shockP:0.11, shockMin:0.09, shockMax:0.25,
+    fee:0.003, fund:0.003,
     desc:"一夜三倍，也一夜归零。别问，问就是信仰。"
   }
 };
 var TRACK_KEYS = ["bond","re","coin"];
+
+/* 交易成就（收集向爽点） */
+var ACH = [
+  {id:"open",    icon:"★", name:"第一枪",     desc:"开出第一笔仓位"},
+  {id:"lev10",   icon:"×", name:"十倍杠杆",   desc:"用 10× 或更高杠杆开仓"},
+  {id:"lev50",   icon:"卍", name:"五十倍勇士", desc:"用 50× 杠杆开仓"},
+  {id:"double",  icon:"↑", name:"翻倍",       desc:"单根 K 线浮盈 +100%"},
+  {id:"x3",      icon:"▲", name:"三倍暴富",   desc:"单根 K 线浮盈 +250%"},
+  {id:"blow3",   icon:"✖", name:"爆仓王",     desc:"累计爆仓 3 次"},
+  {id:"airdrop", icon:"✦", name:"空投猎人",   desc:"领取 3 次空投"},
+  {id:"escape",  icon:"◇", name:"死里逃生",   desc:"爆仓率 60% 以上还活着平仓"},
+  {id:"cut",     icon:"▽", name:"割肉刀",     desc:"亏 50% 以上时平仓"},
+  {id:"cold",    icon:"❄", name:"冷血止盈",   desc:"单笔仓位扛过 9 个回合再盈利平仓"}
+];
 function rnd(a,b){ return a + Math.random()*(b-a); }
 function ri(a,b){ return Math.floor(rnd(a,b+1)); }
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
@@ -530,6 +656,15 @@ function fmt(n){
   if(n >= 100000000) return (n/100000000).toFixed(2)+"亿";
   if(n >= 10000) return (n/10000).toFixed(2)+"万";
   return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
+}
+
+/* 完整数字：不做万/亿缩略，只用千分位分隔 */
+function fmtFull(n){
+  n = Math.floor(n);
+  if(!isFinite(n)) return "0";
+  var neg = n < 0;
+  var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (neg ? "-" : "") + s;
 }
 
 /* =========================================================
@@ -823,21 +958,27 @@ function newGame(origin){
     loans: {parents:0, relatives:0, friends:0},
     dunTimer: 0,
     borrowCount: {parents:0, relatives:0, friends:0},
-    inv: {
-      value: 0,
-      active: "bond",
-      tracks: {
-        bond: {rate: TRACKS.bond.rate0, stacks: 0},
-        re:   {rate: TRACKS.re.rate0,   stacks: 0},
-        coin: {rate: TRACKS.coin.rate0, stacks: 0}
-      }
+    mkt: {
+      bond: {px:1, hist:[], trend:0, tt:6, chg:0, shock:0, drop:0},
+      re:   {px:1, hist:[], trend:0, tt:6, chg:0, shock:0, drop:0},
+      coin: {px:1, hist:[], trend:0, tt:6, chg:0, shock:0, drop:0}
     },
+    pos: null,
+    invKey: "coin",
+    lev: 3,
+    dir: 1,
+    streak: 0,
+    blows: 0,
+    drops: 0,
+    log: [],
+    ach: {},
     loseStreak: 0,
     pityAt: ri(3,4),
     mi: 0,
     ended: false,
     stat: {work:0, gamble:0, borrow:0, invest:0}
   };
+  seedMarkets();
   spinning = false;
 }
 
@@ -999,6 +1140,33 @@ function showCombo(c){
    ========================================================= */
 var goldRaf = 0, goldTimer = 0;
 
+/* 左上角金币：显示完整数字，位数多了自动缩字号，绝不缩略成「万/亿」 */
+var goldFitKey = "";
+function setGoldNum(n){
+  var gv = $("goldVal");
+  if(!gv) return;
+  var t = fmtFull(n);
+  gv.textContent = t;
+  var base = (window.innerHeight <= 720 ? 22 : 25);
+  var key = t.length + "@" + base;
+  if(key === goldFitKey) return;
+  goldFitKey = key;
+
+  gv.style.fontSize = base + "px";
+  var box = gv.parentNode;
+  var tag = box ? box.querySelector(".tag") : null;
+  var avail = (box ? box.clientWidth : 300) - (tag ? tag.offsetWidth : 26) - 8;
+  if(!(avail > 30)) avail = 200;
+  var w = gv.scrollWidth;
+  if(w > avail){
+    gv.style.fontSize = Math.max(10, Math.floor(base * avail / w)) + "px";
+  }
+}
+window.addEventListener("resize", function(){
+  goldFitKey = "";
+  if(S) setGoldNum(S.gold);
+});
+
 function animGold(target){
   cancelAnimationFrame(goldRaf);
   clearTimeout(goldTimer);
@@ -1007,7 +1175,7 @@ function animGold(target){
   if(!isFinite(start)) start = target;
   if(Math.abs(start - target) < 1){
     S.dispGold = target;
-    gv.textContent = fmt(target);
+    setGoldNum(target);
     return;
   }
   var t0 = performance.now(), dur = 420;
@@ -1017,15 +1185,15 @@ function animGold(target){
     var e = 1 - Math.pow(1 - p, 3);
     var v = start + (target - start) * e;
     S.dispGold = v;
-    gv.textContent = fmt(v);
+    setGoldNum(v);
     if(p < 1) goldRaf = requestAnimationFrame(step);
-    else { S.dispGold = target; gv.textContent = fmt(target); }
+    else { S.dispGold = target; setGoldNum(target); }
   };
   step();
   // 兜底：即使帧被饿死，也保证数字在 0.5 秒内落到目标值
   goldTimer = setTimeout(function(){
     S.dispGold = target;
-    gv.textContent = fmt(target);
+    setGoldNum(target);
   }, 520);
 }
 
@@ -1041,7 +1209,7 @@ function render(){
   $("pfill").style.width = pct.toFixed(2) + "%";
   $("goalPct").textContent = capped() ? "MAX" : pct.toFixed(2) + "%";
   $("goalTxt").textContent = capped()
-    ? ("净资产 " + fmt(ng) + " · 第 " + S.turn + " 天")
+    ? ("净资产 " + fmtFull(ng) + " · 第 " + S.turn + " 天")
     : ((S.mi === 0 ? "目标 " : "下一个 ") + goalLabel(ms.v) + " · 第 " + S.turn + " 天");
 
   var debt = totalDebt();
@@ -1073,9 +1241,11 @@ function render(){
   });
   $("sBorrow").textContent = leftDp > 0 ? ("还需脸面 " + leftDp) : "没人可借了";
   $("sGamble").textContent = "最高 ×30 · 梭哈归零";
-  $("sInvest").textContent = S.inv.value > 0
-    ? (trk().name + " " + fmt(S.inv.value) + " +" + Math.round(slot().rate*100) + "%")
-    : (trk().name + " +" + Math.round(slot().rate*100) + "%");
+  if(S.pos){
+    $("sInvest").textContent = "持仓 " + fmt(eqNow()) + " · 爆仓率 " + Math.round(liqProb()*100) + "%";
+  } else {
+    $("sInvest").textContent = MKTS[S.invKey].name + " · " + S.lev + "×";
+  }
 
   var healCost = healPrice();
   $("sHeal").textContent = "花费 " + fmt(healCost) + " · 体力+35";
@@ -1092,30 +1262,230 @@ function render(){
     $("bDebt").disabled = S.gold < digCost || S.dp >= S.maxDp;
   }
 
-  // 面板
-  $("invVal").textContent = fmt(S.inv.value);
-  $("invRate").textContent = "+" + Math.round(slot().rate*100) + "%";
-  $("invStack").textContent = slot().stacks + " 次";
-  $("invRisk").textContent = (crashRisk()*100).toFixed(1) + "%";
-  renderTracks();
+  // 持仓状态条（HUD）
+  if(S.pos){
+    var pp = S.pos, pr = liqProb();
+    $("posRow").classList.add("on");
+    $("posInfo").textContent = "持仓 " + MKTS[pp.track].tag + " " + pp.lev + "×" +
+      (pp.dir > 0 ? "多" : "空") + " · " + fmt(eqNow());
+    $("posPnl").textContent = "爆仓率 " + Math.round(pr*100) + "%";
+    $("posRow").classList.toggle("warn", pr >= 0.4);
+  } else {
+    $("posRow").classList.remove("on");
+    $("posRow").classList.remove("warn");
+  }
+
+  // 交易面板
+  if($("pInvest").classList.contains("on")){ renderMarket(); drawChart(); }
 
   renderBorrowList();
 }
 
-function renderTracks(){
-  var html = "";
-  TRACK_KEYS.forEach(function(k){
-    var T = TRACKS[k], c = S.inv.tracks[k];
-    var on = S.inv.active === k;
-    var risk = riskOf(T, c);
-    html += '<div class="trow' + (on ? ' on' : '') + '" data-track="' + k + '">';
-    html += '<div class="tname"><b>' + T.name + '<i>' + T.tag + '</i></b><span>' + T.desc + '</span></div>';
-    html += '<div class="tnum"><b style="color:' + T.col + '">+' + Math.round(c.rate*100) + '%</b>';
-    html += '<em' + (risk > 0 ? '' : ' class="ok"') + '>' +
-            (risk > 0 ? ('险 ' + Math.round(risk*100) + '%') : '无风险') + '</em></div>';
-    html += '</div>';
+/* =========================================================
+   9.5 交易终端渲染
+   ========================================================= */
+function addLog(txt, col){
+  if(!S) return;
+  S.log.push({t:txt, c:col || "#9d93b8"});
+  if(S.log.length > 8) S.log.shift();
+  renderLog();
+}
+function renderLog(){
+  var el = $("mkLog");
+  if(!el || !S) return;
+  el.innerHTML = S.log.slice(-4).map(function(x){
+    return '<div style="color:' + x.c + '">' + x.t + '</div>';
+  }).join("");
+}
+function renderAch(){
+  var el = $("achGrid");
+  if(!el || !S) return;
+  el.innerHTML = ACH.map(function(a){
+    var on = !!S.ach[a.id];
+    return '<div class="achCell' + (on ? " on" : "") + '" data-ach="' + a.id + '">' +
+           (on ? a.icon : "·") + '</div>';
+  }).join("");
+}
+function toast(txt){
+  var box = $("toastBox");
+  if(!box) return;
+  var d = document.createElement("div");
+  d.className = "toast";
+  d.textContent = txt;
+  box.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 2700);
+}
+function unlock(id){
+  if(!S || S.ach[id]) return;
+  var a = null;
+  for(var i=0;i<ACH.length;i++){ if(ACH[i].id === id) a = ACH[i]; }
+  if(!a) return;
+  S.ach[id] = 1;
+  sfx("big");
+  toast("成就 · " + a.name + " —— " + a.desc);
+  renderAch();
+}
+
+function renderMarket(){
+  if(!S) return;
+  var k = S.invKey, C = MKTS[k], M = S.mkt[k];
+  $("mkTitle").textContent = C.name;
+
+  // 赛道切换
+  var tabs = "";
+  TRACK_KEYS.forEach(function(key){
+    var c = MKTS[key], m = S.mkt[key];
+    var held = S.pos && S.pos.track === key;
+    tabs += '<button class="chip' + (key === k ? " on" : "") + '" data-track="' + key + '">' +
+            c.name + (held ? '<i>持</i>' : '') +
+            '<em style="color:' + (m.chg >= 0 ? "#ff5c72" : "#6ee7a8") + '">' +
+            (m.chg >= 0 ? "+" : "") + (m.chg*100).toFixed(1) + '%</em></button>';
   });
-  $("trackList").innerHTML = html;
+  $("mkTabs").innerHTML = tabs;
+
+  // 杠杆
+  var lr = "";
+  C.levs.forEach(function(L){
+    var on = S.pos ? (S.pos.lev === L) : (S.lev === L);
+    lr += '<button class="chip' + (on ? " on" : "") + '" data-lev="' + L + '"' +
+          (S.pos ? " disabled" : "") + '>' + L + '×</button>';
+  });
+  $("levRow").innerHTML = lr;
+  $("levHint").textContent = S.pos ? "持仓中锁定" : "越大越容易爆";
+
+  // 方向
+  var dv = S.pos ? S.pos.dir : S.dir;
+  var btns = $("dirRow").children;
+  for(var i=0;i<btns.length;i++){
+    var d = parseFloat(btns[i].getAttribute("data-dir"));
+    btns[i].classList.toggle("on", d === dv);
+    btns[i].disabled = !!S.pos;
+  }
+
+  // 趋势
+  var tl = $("mkTrend");
+  tl.textContent = (C.safe ? "无风险 · 慢慢来" : trendName(M.trend)) +
+                   " ｜ 单根波动 ±" + (C.vol*100).toFixed(1) + "%";
+  tl.className = "mkTrend" + (C.safe ? "" : (M.trend > 0 ? " up" : (M.trend < 0 ? " dn" : "")));
+
+  // 价格
+  $("chPx").textContent = M.px.toFixed(M.px < 10 ? 3 : 2);
+  var chg = $("chChg");
+  chg.textContent = (M.chg >= 0 ? "+" : "") + (M.chg*100).toFixed(2) + "%";
+  chg.style.color = M.chg >= 0 ? "#ff5c72" : "#6ee7a8";
+
+  // 持仓明细
+  var pb = $("posBox");
+  if(!S.pos){
+    var ep = estLiq(k, S.lev, S.dir);
+    pb.innerHTML =
+      '<div class="posGrid">' +
+        '<div><span>可用现金</span><b style="color:#ffcf4d">' + fmt(S.gold) + '</b></div>' +
+        '<div><span>首根爆仓率</span><b style="color:' + (ep >= 0.4 ? "#ff5c72" : "#6ee7a8") + '">' +
+          (C.safe ? "0%" : Math.round(ep*100) + "%") + '</b></div>' +
+        '<div><span>强平距离</span><b style="color:#8d84ac">' +
+          (C.safe ? "——" : "±" + (100/S.lev).toFixed(1) + "%") + '</b></div>' +
+        '<div><span>开仓手续费</span><b style="color:#8d84ac">' +
+          (C.fee ? (S.lev*C.fee*100).toFixed(1) + "%" : "无") + '</b></div>' +
+      '</div>' +
+      '<div class="posNote">资金费 ' +
+        (C.fund ? (S.lev*C.fund*100).toFixed(1) + "% 本金 / 根" : "无") +
+        (S.gold < 100 ? " · 没钱了，出去打工吧" : " · 扛着不动会一直流血") + '</div>';
+  } else {
+    var p = S.pos, eq = eqNow(), lp = liqPrice(p), prob = liqProb();
+    var fpnl = eq - p.margin;
+    var pc = fpnl >= 0 ? "#ff5c72" : "#6ee7a8";
+    pb.innerHTML =
+      '<div class="posGrid">' +
+        '<div><span>当前权益</span><b style="color:#ffcf4d">' + fmt(eq) + '</b></div>' +
+        '<div><span>浮动盈亏</span><b style="color:' + pc + '">' +
+          (fpnl >= 0 ? "+" : "-") + fmt(Math.abs(fpnl)) + '</b></div>' +
+        '<div><span>强平价格</span><b style="color:#ff5c72">' + lp.toFixed(4) + '</b></div>' +
+        '<div><span>下一根爆仓</span><b style="color:' + (prob >= 0.4 ? "#ff5c72" : "#6ee7a8") + '">' +
+          Math.round(prob*100) + '%</b></div>' +
+      '</div>' +
+      '<div class="posNote">建仓 ' + p.entry.toFixed(4) + ' · ' + p.lev + '×' + (p.dir > 0 ? "多" : "空") +
+        ' · 资金费 -' + (C.fund ? (p.lev*C.fund*100).toFixed(1) : "0") + '%/根</div>';
+  }
+
+  $("bInvHalf").disabled = S.gold < 200;
+  $("bInvAll").disabled = S.gold < 100;
+  $("bCashOut").disabled = !S.pos;
+  $("bWait").disabled = !S.pos;
+
+  renderLog();
+  renderAch();
+}
+
+function drawChart(){
+  var c = $("mktChart");
+  if(!c || !S) return;
+  var k = S.invKey, M = S.mkt[k], C = MKTS[k];
+  var w = c.clientWidth || 0, h = c.clientHeight || 84;
+  if(w <= 0) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(c.width !== Math.floor(w*dpr) || c.height !== Math.floor(h*dpr)){
+    c.width = Math.floor(w*dpr); c.height = Math.floor(h*dpr);
+  }
+  var g = c.getContext("2d");
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,w,h);
+
+  g.strokeStyle = "#1d1838"; g.lineWidth = 1;
+  for(var gi=1;gi<4;gi++){
+    g.beginPath(); g.moveTo(0,h*gi/4+.5); g.lineTo(w,h*gi/4+.5); g.stroke();
+  }
+
+  var hist = M.hist;
+  if(!hist.length) return;
+  var hi = -Infinity, lo = Infinity;
+  hist.forEach(function(b){ if(b.h>hi)hi=b.h; if(b.l<lo)lo=b.l; });
+  if(S.pos && S.pos.track === k){
+    var lp0 = liqPrice(S.pos), ep0 = S.pos.entry;
+    if(lp0 > hi) hi = lp0;
+    if(lp0 < lo) lo = lp0;
+    if(ep0 > hi) hi = ep0;
+    if(ep0 < lo) lo = ep0;
+  }
+  var pad = (hi - lo) * 0.12;
+  if(!(pad > 0)) pad = hi * 0.05;
+  hi += pad; lo -= pad;
+  var Y = function(v){ return h - (v - lo) / (hi - lo) * h; };
+
+  var n = hist.length, step = w / n;
+  var bw = Math.max(1.5, Math.min(8, step * 0.68));
+  var UP = "#ff5c72", DN = "#6ee7a8";
+  for(var i=0;i<n;i++){
+    var b = hist[i];
+    var x = i * step + step/2;
+    var up = b.c >= b.o;
+    g.strokeStyle = up ? UP : DN;
+    g.fillStyle = up ? UP : DN;
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(Math.round(x)+.5, Y(b.h)); g.lineTo(Math.round(x)+.5, Y(b.l)); g.stroke();
+    var top = Y(Math.max(b.o, b.c)), bot = Y(Math.min(b.o, b.c));
+    g.fillRect(Math.round(x - bw/2), Math.round(top), Math.max(1, Math.round(bw)), Math.max(1, Math.round(bot - top)));
+  }
+
+  // 强平线
+  if(S.pos && S.pos.track === k){
+    var ly = Y(liqPrice(S.pos));
+    if(ly > -20 && ly < h+20){
+      g.strokeStyle = "#ff5c72"; g.lineWidth = 1; g.setLineDash([3,3]);
+      g.beginPath(); g.moveTo(0, ly+.5); g.lineTo(w, ly+.5); g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = "#ff5c72";
+      g.font = "9px monospace";
+      g.fillText("强平", 2, Math.max(9, ly - 3));
+    }
+  }
+
+  // 现价线
+  var cy = Y(M.px);
+  g.strokeStyle = "#ffcf4d"; g.globalAlpha = .4; g.lineWidth = 1;
+  g.setLineDash([2,4]);
+  g.beginPath(); g.moveTo(0, cy+.5); g.lineTo(w, cy+.5); g.stroke();
+  g.setLineDash([]); g.globalAlpha = 1;
 }
 
 /* =========================================================
@@ -1140,24 +1510,66 @@ function healPrice(){ return Math.max(260, Math.floor(S.gold*0.10)); }
 function dignityPrice(){ return Math.max(400, Math.floor(S.gold*0.06)); }
 function comboMul(){ return 1 + Math.min(S.combo, TUNE.comboCap) * TUNE.comboGain; }
 
-/* --- 投资赛道 --- */
-function trk(){ return TRACKS[S.inv.active]; }
-function slot(){ return S.inv.tracks[S.inv.active]; }
-
-/* 风险 = 你在这条赛道上从起步价推到上限的进度 × 赛道上限风险
-   p=0 刚起步，p=1 利率打满；债券 riskCap 为 0，永不崩盘。
-   有风险的赛道自带一点底噪（riskFloor），不是 0 起跳 */
-function riskOf(T, c){
-  if(!T.riskCap) return 0;
-  var span = T.cap - T.rate0;
-  if(span <= 0) return 0;
-  var p = clamp((c.rate - T.rate0) / span, 0, 1);
-  var k = (T.riskFloor == null ? 0.15 : T.riskFloor);
-  return T.riskCap * (k + (1 - k) * Math.pow(p, T.riskPow == null ? 1 : T.riskPow));
+/* --- 市场与持仓 --- */
+function eqNow(){
+  if(!S || !S.pos) return 0;
+  var p = S.pos, M = S.mkt[p.track];
+  var r = p.dir * (M.px / p.entry - 1);       // 价格相对建仓价的方向性涨跌
+  return Math.max(0, p.margin * (1 + p.lev * r));  // 杠杆线性放大
 }
-
-function crashRisk(){
-  return riskOf(trk(), slot());
+function liqPrice(p){
+  return p.entry * (1 - p.dir / p.lev);       // 做多跌 1/杠杆 即强平
+}
+/* 给定「还需要跌/涨多少（thr）」，算下一根 K 线打穿它的概率 */
+function liqChance(C, M, thr, dir){
+  var mu = C.drift + M.trend * C.trend;
+  var lo = mu - C.vol, hi = mu + C.vol;
+  var pn = dir > 0 ? clamp((thr - lo) / (hi - lo), 0, 1)
+                   : clamp((hi - thr) / (hi - lo), 0, 1);
+  var pw = 0;
+  if(C.shockP > 0 && C.shockMax > C.shockMin){
+    var span = C.shockMax - C.shockMin;
+    var abs = Math.abs(thr);
+    pw = C.shockP * 0.5 * clamp((C.shockMax - abs) / span, 0, 1);
+  }
+  return clamp(pn * (1 - C.shockP) + pw, 0, 0.99);
+}
+/* 下一根 K 线把现有仓位打爆的概率 */
+function liqProb(){
+  if(!S || !S.pos) return 0;
+  var p = S.pos, C = MKTS[p.track], M = S.mkt[p.track];
+  if(C.safe || p.lev <= 1) return 0;
+  return liqChance(C, M, liqPrice(p) / M.px - 1, p.dir);
+}
+function trendName(t){
+  return t > 0 ? "牛市 · 群情激奋" : (t < 0 ? "熊市 · 血流成河" : "震荡 · 横着走");
+}
+/* 开仓前的预估：这个杠杆 + 方向，下一根就死的概率 */
+function estLiq(k, lev, dir){
+  var C = MKTS[k], M = S.mkt[k];
+  if(C.safe || lev <= 1) return 0;
+  return liqChance(C, M, dir > 0 ? -1/lev : 1/lev, dir);
+}
+function pickTrend(C){
+  if(!C.trend) return 0;
+  var r = Math.random();
+  if(r < 0.50) return 1;
+  if(r < 0.90) return -1;
+  return 0;
+}
+/* 开局先铺一段历史 K 线，让盘面看起来是活的 */
+function seedMarkets(){
+  TRACK_KEYS.forEach(function(k){
+    var C = MKTS[k], M = S.mkt[k];
+    M.px = 1; M.hist = []; M.trend = 0; M.tt = ri(C.tMin, C.tMax); M.chg = 0;
+    for(var i=0;i<16;i++){
+      var o = M.px;
+      M.px = Math.max(1e-4, o * (1 + rnd(-C.vol*0.8, C.vol*0.8) + C.drift*0.4));
+      M.hist.push({o:o, c:M.px,
+        h:Math.max(o,M.px)*(1+rnd(0,0.003)),
+        l:Math.min(o,M.px)*(1-rnd(0,0.003))});
+    }
+  });
 }
 
 /* --- 欠款 --- */
@@ -1172,8 +1584,8 @@ function debtRate(){
   ["parents","relatives","friends"].forEach(function(k){ w += S.loans[k] * NPCS[k].rate; });
   return w / d;
 }
-/* 身价 = 现金 + 持仓 − 欠款 */
-function netWorth(){ return S.gold + S.inv.value - totalDebt(); }
+/* 身价 = 现金 + 持仓权益 − 欠款 */
+function netWorth(){ return S.gold + eqNow() - totalDebt(); }
 
 /* 当前正在冲的里程碑；全部达成后停在最后一级 */
 function milestone(){
@@ -1188,29 +1600,45 @@ function afterAction(){
   if(!S || S.ended) return;
   S.turn += 1;
 
-  // 1. 持仓按当前赛道的利率复利
-  if(S.inv.value > 0){
-    var T = trk(), c = slot();
-    S.inv.value *= (1 + c.rate);
+  // 1. 三条盘各走一根 K 线（全部赛道同时波动）
+  var posed = S.pos ? S.pos.track : null;
+  var marketMsg = null;
 
-    var risk = crashRisk();
-    if(risk > 0 && Math.random() < risk){
-      S.inv.value *= T.loss;
-      c.rate = Math.max(T.rate0, c.rate * 0.62);
-      c.stacks = Math.floor(c.stacks * 0.6);
-      flashRed(); shake(); sfx("bad");
-      floatText("崩 盘", "red", null, null);
-      say(S.inv.active === "coin"
-        ? "一根大阴线。你的持仓在十分钟里蒸发了六成，群里没人说话了。"
-        : "政策落地，成交量归零。你的房子挂在中介那里，没人问价。", "市场");
-      setPortrait("boss");
-    } else if(T.bull && Math.random() < T.bull){
-      S.inv.value *= T.bullMul;
-      floatText("暴涨 +" + Math.round((T.bullMul-1)*100) + "%", "green");
+  TRACK_KEYS.forEach(function(k){
+    var M = stepOne(k);
+
+    if(M.drop){
+      addLog("🎁 空投到账 +" + fmt(M.drop), "#ffcf4d");
+      sfx("coin");
+      floatText("空投 +" + fmt(M.drop), "gold", null, null);
+      if(!marketMsg) marketMsg = {t:"交易所空投到账 " + fmt(M.drop) +
+        "。没人解释原因，但它确实到账了。", w:"空投"};
+      if(S.drops >= 3) unlock("airdrop");
     }
-  }
 
-  // 2. 欠款计息
+    if(k === posed && M.shock){
+      addLog((M.shock > 0 ? "▲ 拉盘 " : "▼ 插针 ") +
+             (M.chg > 0 ? "+" : "") + (M.chg*100).toFixed(1) + "%",
+             M.shock > 0 ? "#ff5c72" : "#6ee7a8");
+      if(!marketMsg) marketMsg = {t: M.shock > 0
+        ? "一根大阳线捅上去，群里全在喊「上车」。你的手指悬在平仓键上。"
+        : "一根针插到底，强平单连成一片。你的手在抖。", w:"行情"};
+    }
+
+    if(k === posed && M.trendTurn){
+      addLog("趋势切换：" + (M.trend > 0 ? "牛市" : (M.trend < 0 ? "熊市" : "震荡")),
+             M.trend > 0 ? "#ff5c72" : "#6ee7a8");
+      if(!marketMsg) marketMsg = {t: M.trend > 0
+        ? "风向变了，有人开始喊单，成交量大得不像话。"
+        : (M.trend < 0 ? "消息面转空。盘口一层层往下掉，没人接。"
+                       : "横盘。多空都不动，只有手续费在慢慢吃掉你。"), w:"行情"};
+    }
+  });
+
+  // 2. 持仓结算（可能爆仓）
+  var settleMsg = S.pos ? settle() : null;
+
+  // 3. 欠款计息
   var owed = totalDebt();
   if(owed > 0){
     ["parents","relatives","friends"].forEach(function(k){
@@ -1231,6 +1659,10 @@ function afterAction(){
   } else {
     S.dunTimer = 0;
   }
+
+  // 4. 行情播报（爆仓优先）
+  var pick = settleMsg || marketMsg;
+  if(pick) say(pick.t, pick.w);
 
   S.hp = Math.min(S.hp, S.maxHp);
   render();
@@ -1576,77 +2008,305 @@ function resolveGamble(bet, outcome){
 }
 
 /* =========================================================
-   16. 投资
+   16. 投资 —— 价格 / 杠杆 / 强平
    ========================================================= */
+
+/* 一根 K 线：趋势 + 噪声 + 插针拉盘 + 空投 */
+function stepOne(k){
+  var C = MKTS[k], M = S.mkt[k];
+  M.shock = 0; M.drop = 0; M.trendTurn = 0;
+
+  M.tt -= 1;
+  if(M.tt <= 0 || Math.random() < 0.02){
+    var nt = pickTrend(C);
+    if(nt !== M.trend){ M.trend = nt; M.trendTurn = 1; }
+    M.tt = ri(C.tMin, C.tMax);
+  }
+
+  var mu = C.drift + M.trend * C.trend;
+  var ret = mu + rnd(-C.vol, C.vol);
+
+  if(C.shockP > 0){
+    var r = Math.random();
+    if(r < C.shockP * 0.5){ ret = -rnd(C.shockMin, C.shockMax); M.shock = -1; }
+    else if(r < C.shockP){ ret = rnd(C.shockMin * 0.9, C.shockMax * 0.8); M.shock = 1; }
+  }
+
+  var o = M.px;
+  M.px = Math.max(1e-4, o * (1 + ret));
+  M.chg = ret;
+  M.hist.push({
+    o:o, c:M.px,
+    h:Math.max(o, M.px) * (1 + rnd(0, 0.004)),
+    l:Math.min(o, M.px) * (1 - rnd(0, 0.004))
+  });
+  if(M.hist.length > 60) M.hist.shift();
+
+  // 空投：白嫖的爽点，跟身价挂钩，越有钱越爽
+  if(k === "coin" && Math.random() < 0.05){
+    var amt = Math.floor(Math.max(200, (S.gold + eqNow()) * 0.05));
+    S.gold += amt;
+    S.drops += 1;
+    M.drop = amt;
+  }
+  return M;
+}
+
+/* 持仓结算：先判强平，再记浮动盈亏 */
+function settle(){
+  var p = S.pos, C = MKTS[p.track], M = S.mkt[p.track];
+  var lp = liqPrice(p);
+  var dead = p.dir > 0 ? (M.px <= lp) : (M.px >= lp);
+
+  // 资金费：按名义仓位收，杠杆越高越贵 —— 逼你盯盘、快进快出
+  var drained = false;
+  if(C.fund > 0){
+    var fund = p.margin * p.lev * C.fund;
+    p.margin = Math.max(0, p.margin - fund);
+    drained = (p.margin <= 0.5);
+  }
+
+  var eq = eqNow();
+
+  if(dead || drained || eq <= 0.5){
+    var lost = Math.floor(p.margin);
+    var nm = MKTS[p.track].name, lv = p.lev;
+    var dt = p.dir > 0 ? "多" : "空";
+    S.pos = null;
+    S.blows += 1;
+    S.streak = 0;
+    S.combo = 0;
+
+    addLog("✖ 爆仓 · " + nm + " " + lv + "×" + dt + " · 归零 " + fmt(lost), "#ff5c72");
+    sfx("bad"); shake(); flashRed();
+    floatText("爆 仓 -" + fmt(lost), "huge red", null, null);
+
+    // 爆仓不光伤钱，还伤脸：杠杆越高，看笑话的人越多
+    var face = lv >= 10 ? 8 : 4;
+    S.dp -= face;
+    floatText("脸面 -" + face, "red", spriteCenter().x + 76, spriteCenter().y + 34);
+
+    setPortrait("boss");
+    if(S.blows >= 3) unlock("blow3");
+
+    if(drained) return {t:"资金费一格一格地吃，保证金就这么没了。交易所给你发了条自动提醒。", w:"爆仓"};
+    return {t: lv >= 50 ? "五十倍。强平只用了半秒，你连点平仓的机会都没有。"
+            : lv >= 10 ? "价格碰到强平线那一下，仓位就没了。交易所只发来一条通知。"
+                       : "回撤太深，保证金被吃干净。你的仓位被强制平掉了。", w:"爆仓"};
+  }
+
+  var d = eq - p.lastEq;
+  p.lastEq = eq;
+  if(eq > p.peak) p.peak = eq;
+
+  if(d > 0.0001){
+    S.streak += 1;
+    var ratio = p.margin > 0 ? d / p.margin : 0;
+    if(ratio >= 1) unlock("double");
+    if(ratio >= 2.5) unlock("x3");
+  } else {
+    S.streak = 0;
+  }
+  if(S.streak >= 3) showCombo(S.streak);
+  showPnl(d, p.margin > 0 ? d / p.margin : 0);
+  return null;
+}
+
+/* 面板内的大字盈亏 / 面板外飘字 */
+function showPnl(d, ratio){
+  if(Math.abs(d) < 1) return;
+  var inPanel = $("panelLayer").classList.contains("on") && $("pInvest").classList.contains("on");
+  if(inPanel){
+    var f = $("mkFlash");
+    f.textContent = (d > 0 ? "+" : "") + (ratio*100).toFixed(1) + "%";
+    f.style.color = d > 0 ? "#ff5c72" : "#6ee7a8";
+    f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
+  } else {
+    floatText((d > 0 ? "+" : "") + fmt(d), d > 0 ? "gold" : "red", null, null);
+  }
+  if(ratio >= 0.5 && d > 0){
+    shake(); sfx("win");
+    var c = spriteCenter();
+    spawn(c.x, c.y, 24, {color:"255,207,77", spread:15, up:11, size:4});
+  } else if(d > 0){ sfx("coin"); }
+  else { sfx("lose"); }
+}
+
+/* 开仓 / 加仓 */
 function investIn(frac){
   if(!S || S.ended) return;
+  var k = S.invKey, C = MKTS[k], M = S.mkt[k];
+  if(S.pos && S.pos.track !== k){
+    say("先把「" + MKTS[S.pos.track].name + "」的仓位平掉，再碰别的盘。", "交易");
+    sfx("bad");
+    return;
+  }
   var amt = Math.floor(S.gold * frac);
-  if(amt < 100){ say("这点钱投进去，连手续费都不够。", "投资"); sfx("bad"); return; }
+  if(amt < 100){ say("这点钱投进去，连手续费都不够。", "交易"); sfx("bad"); return; }
 
-  var T = trk(), c = slot();
   setScene("tower");
   showNpc("boss");
-  S.gold -= amt;
-  S.inv.value += amt;
-  c.stacks += 1;
-  var need = TUNE.needBase + S.inv.value * TUNE.needFactor;
-  var gain = T.gain * clamp(amt / need, TUNE.minGain, 1);
-  c.rate = Math.min(T.cap, c.rate + gain);
   S.stat.invest += 1;
 
-  sfx("coin");
-  floatText("加仓 " + fmt(amt), "cyan");
-  floatText(T.name + " +" + (gain*100).toFixed(1) + "%", "green", spriteCenter().x, spriteCenter().y + 50);
+  if(S.pos){
+    // 加仓：先按现价结算已有浮盈，再以现价重算均价
+    var p0 = S.pos;
+    var fee0 = amt * p0.lev * C.fee;
+    p0.margin = eqNow() + amt - fee0;
+    p0.entry = M.px;
+    p0.lastEq = p0.margin;
+    S.gold -= amt;
+    addLog("＋ 加仓 " + fmt(amt) + " · 手续费 " + fmt(fee0) + " · 均价 " + M.px.toFixed(4), "#63d7ff");
+    sfx("coin");
+    floatText("加仓 " + fmt(amt), "cyan", null, null);
+    say(p0.lev >= 10
+      ? "你又往里推了一笔。均价拉到 " + M.px.toFixed(4) + "，强平价也跟着往上了。"
+      : "加了一笔。仓位厚了一点，心跳快了一点。", "投资");
+  } else {
+    S.gold -= amt;
+    var fee1 = amt * S.lev * C.fee;
+    var mg = Math.max(1, amt - fee1);
+    S.pos = {track:k, margin:mg, lev:S.lev, dir:S.dir,
+             entry:M.px, lastEq:mg, peak:mg, opened:S.turn};
+    var lp = liqPrice(S.pos);
+    addLog("● 开仓 " + fmt(amt) + " · " + C.name + " " + S.lev + "×" +
+           (S.dir > 0 ? "多" : "空") + " · 强平 " + lp.toFixed(4), "#ffcf4d");
+    if(fee1 > 0) addLog("  手续费 " + fmt(fee1) + " ｜ 资金费 " + (C.fund*S.lev*100).toFixed(1) + "%/根", "#8d84ac");
+    if(S.lev >= 10) unlock("lev10");
+    if(S.lev >= 50) unlock("lev50");
+    unlock("open");
+    sfx("big");
+    floatText("开仓 " + fmt(amt), "cyan", null, null);
 
-  var lines = {
-    bond: ["你把钱放进一个年化 4% 的产品里。它不会让你富，但能让你睡着。",
-           "客户经理说这是低风险。你信了，因为你今晚想睡个好觉。"],
-    re:   ["你把钱推进一个自己看不懂的项目。PPT 做得很好。",
-           "售楼处的人说：再不定就没了。你签了字。",
-           "中介给你看了三张图，两张效果图，一张工地。"],
-    coin: ["你在合约里开了十倍杠杆。手有点抖，但你没关掉它。",
-           "群里的头像一个个亮起来。你知道该跑了，可你想再等一根阳线。",
-           "对面的人说：这是下一代的基础设施。你信了一半。"]
-  };
-  var ls = lines[S.inv.active];
-  say(ls[ri(0, ls.length-1)], "投资");
+    var lines = {
+      bond: ["你把钱放进一个年化六个点的产品里。它不会让你富，但能让你睡着。",
+             "客户经理说这是低风险。你信了，因为你今晚想睡个好觉。"],
+      re:   ["你按三成首付撬了一套房。月供比你工资还高，但你签了字。",
+             "售楼处的人说：再不定就没了。",
+             "中介给你看了三张图：两张效果图，一张工地。"],
+      coin: ["你在合约里开了 " + S.lev + " 倍" + (S.dir > 0 ? "多" : "空") +
+             "。手有点抖，但你没关掉它。",
+             "你按下了" + (S.dir > 0 ? "多" : "空") + "单。" + S.lev + " 倍杠杆，强平价就在下面 " +
+             (100/S.lev).toFixed(1) + "% 处。",
+             "群里的头像一个个亮起来。你知道该跑了，可你想再等一根阳线。"]
+    };
+    var ls = lines[k];
+    say(ls[ri(0, ls.length-1)], "投资");
+  }
 
-  closePanel();
+  render();
+  afterAction();
+}
+
+/* 平仓落袋 */
+function closePos(){
+  if(!S || S.ended) return;
+  var p = S.pos;
+  if(!p){ say("你没有持仓。", "交易"); return; }
+
+  var eq = Math.floor(eqNow());
+  var ratio = p.margin > 0 ? (eq - p.margin) / p.margin : 0;
+  var held = S.turn - p.opened;
+  var prob = liqProb();
+  var diff = eq - p.margin;
+
+  S.gold += eq;
+  S.pos = null;
+
+  if(ratio > 0){
+    if(ratio >= 2) unlock("x3");
+    else if(ratio >= 0.6) unlock("double");
+    if(held >= 9) unlock("cold");
+  } else {
+    if(ratio <= -0.5) unlock("cut");
+    S.streak = 0;
+  }
+  if(prob >= 0.6 && ratio > 0) unlock("escape");
+
+  addLog((ratio >= 0 ? "✓ 平仓 +" : "✗ 割肉 -") + fmt(Math.abs(diff)) +
+         " (" + (ratio*100).toFixed(1) + "%)", ratio >= 0 ? "#ffcf4d" : "#6ee7a8");
+
+  if($("pInvest").classList.contains("on")){
+    var f = $("mkFlash");
+    f.textContent = (ratio >= 0 ? "+" : "") + (ratio*100).toFixed(0) + "%";
+    f.style.color = ratio >= 0 ? "#ff5c72" : "#6ee7a8";
+    f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
+  }
+
+  if(ratio >= 2){
+    sfx("win"); shake();
+    floatText("暴 富 +" + fmt(eq), "huge gold", null, null);
+    for(var i=0;i<4;i++){
+      (function(kk){
+        setTimeout(function(){
+          var c0 = spriteCenter();
+          spawn(c0.x + ri(-70,70), c0.y + ri(-40,20), 26,
+                {color:"255,207,77", spread:18, up:13, size:4});
+        }, kk*110);
+      })(i);
+    }
+    say("你把仓位按在平仓键上，屏幕抖了一下。这一单，庄家输了。", "平仓");
+  } else if(ratio > 1){
+    sfx("big"); shake();
+    floatText("+" + fmt(eq), "huge gold", null, null);
+    spawn(spriteCenter().x, spriteCenter().y, 26, {color:"255,207,77", spread:16, up:11});
+    say("落袋为安。你在心里又把那个数字数了一遍。", "平仓");
+  } else if(ratio > 0){
+    sfx("coin");
+    floatText("+" + fmt(diff), "gold", null, null);
+    say(held >= 9 ? "扛了这么多根 K 线，总算带着利润出来。你有点想哭。"
+                  : "小赚。手续费比利润还难看，但总是赚的。", "平仓");
+  } else {
+    sfx("lose");
+    floatText("-" + fmt(Math.abs(diff)), "red", null, null);
+    say("割了。你盯着那条走过的线，觉得它还会回来。", "平仓");
+  }
+
+  setScene("tower");
   render();
   afterAction();
 }
 
 function switchTrack(k){
-  if(!S || S.ended || S.inv.active === k) return;
-  S.inv.active = k;
+  if(!S || S.ended || S.invKey === k) return;
+  if(S.pos && S.pos.track !== k){
+    say("先把「" + MKTS[S.pos.track].name + "」的仓位平掉，再去看别的盘。", "交易");
+    sfx("bad");
+    return;
+  }
+  S.invKey = k;
   sfx("tap");
-  var T = TRACKS[k];
-  setScene("tower");
-  showNpc("boss");
-  say("你把仓位挪到了「" + T.name + "」。" +
-      (S.inv.value > 0 ? ("现有的 " + fmt(S.inv.value) + " 一起转过去，利率从头算这条赛道的。") : T.desc),
-      "投资");
+  renderMarket();
+  drawChart();
+}
+
+/* 盯盘：只推进一根 K 线，不动仓位（资金费照样流） */
+function doWait(){
+  if(!S || S.ended) return;
+  if(!S.pos){ say("空仓看什么盘。先开一仓。", "交易"); sfx("bad"); return; }
+  sfx("tap");
+  afterAction();
+}
+
+function setLev(L){  if(!S || S.ended || S.pos) return;
+  S.lev = L;
+  sfx("tap");
+  fixPnlFlash();
+  renderMarket();
   render();
 }
 
-function cashOut(){
-  if(!S || S.ended) return;
-  if(S.inv.value < 1){ say("你没有持仓可卖。", "投资"); return; }
-
-  setScene("tower");
-  var v = Math.floor(S.inv.value);
-  S.gold += v;
-  S.inv.value = 0;
-
-  sfx("big");
-  floatText("+" + fmt(v), "huge gold");
-  spawn(spriteCenter().x, spriteCenter().y, 30, {color:"255,207,77", spread:16, up:11});
-  shake();
-  say("落袋为安。你把数字数了三遍。", "投资");
-
-  closePanel();
+function setDir(d){
+  if(!S || S.ended || S.pos) return;
+  S.dir = d;
+  sfx("tap");
+  renderMarket();
   render();
-  afterAction();
+}
+
+function fixPnlFlash(){
+  var f = $("mkFlash");
+  if(f){ f.classList.remove("on"); }
 }
 
 /* =========================================================
@@ -1724,6 +2384,10 @@ function doDignity(){
 function openPanel(id){
   $("panelLayer").classList.add("on");
   ["pBorrow","pGamble","pInvest"].forEach(function(p){ $(p).classList.toggle("on", p === id); });
+  if(id === "pInvest"){
+    renderMarket();
+    requestAnimationFrame(function(){ drawChart(); });
+  }
   sfx("tap");
 }
 function closePanel(){
@@ -1903,14 +2567,30 @@ function init(){
     if(b && !spinning) spin(parseFloat(b.getAttribute("data-bet")));
   });
 
-  // 投资
-  $("trackList").addEventListener("click", function(e){
-    var row = e.target.closest("[data-track]");
-    if(row) switchTrack(row.getAttribute("data-track"));
+  // 交易终端
+  $("mkTabs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-track]");
+    if(b) switchTrack(b.getAttribute("data-track"));
+  });
+  $("levRow").addEventListener("click", function(e){
+    var b = e.target.closest("[data-lev]");
+    if(b && !b.disabled) setLev(parseFloat(b.getAttribute("data-lev")));
+  });
+  $("dirRow").addEventListener("click", function(e){
+    var b = e.target.closest("[data-dir]");
+    if(b && !b.disabled) setDir(parseFloat(b.getAttribute("data-dir")));
   });
   $("bInvHalf").addEventListener("click", function(){ investIn(0.5); });
   $("bInvAll").addEventListener("click", function(){ investIn(1); });
-  $("bCashOut").addEventListener("click", cashOut);
+  $("bWait").addEventListener("click", doWait);
+  $("bCashOut").addEventListener("click", closePos);
+  $("achGrid").addEventListener("click", function(e){
+    var b = e.target.closest("[data-ach]");
+    if(!b || !S) return;
+    var id = b.getAttribute("data-ach"), a = null;
+    for(var i=0;i<ACH.length;i++){ if(ACH[i].id === id) a = ACH[i]; }
+    if(a) toast((S.ach[id] ? "已解锁 · " : "未解锁 · ") + a.name + " —— " + a.desc);
+  });
 
   // 音效 & 重开
   $("btnSound").addEventListener("click", function(){
