@@ -423,12 +423,50 @@ body{
 .bondBtns{display:flex;gap:5px;}
 .bondBtns .chip{font-size:10.5px;padding:7px 2px;}
 .bondBtns .chip:disabled{opacity:.4;cursor:default;}
+
+/* 期权构建器 */
+#optBox{display:none;background:#0d0b1c;border:2px solid #2b2449;padding:7px 8px;margin-bottom:6px;}
+.optRow{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.optLab{font-size:8.5px;color:#6f678c;letter-spacing:1px;width:24px;flex:none;}
+.optRow .chipRow{margin:0!important;}
+.optRow .chip{font-size:9.5px;padding:5px 1px;}
+.optSum{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;margin-top:6px;
+  border-top:1px dashed #2a2346;padding-top:6px;}
+.optSum div{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:8.5px;color:#8d84ac;letter-spacing:.3px;}
+.optSum b{font-size:10px;color:#c3b9dd;letter-spacing:.3px;}
+.optBig{font-size:11.5px;color:#a98bff;letter-spacing:1px;text-align:center;
+  padding:5px 0 1px;text-shadow:0 0 10px rgba(169,139,255,.35);}
+.optWarn{font-size:8.5px;color:#ff9d2e;line-height:1.65;letter-spacing:.3px;margin-top:3px;}
 .bondBig{font-size:11px;color:#ffcf4d;letter-spacing:1px;text-align:center;
   padding:6px 0 2px;}
 .spendSum{font-size:9px;color:#b3a8d2;letter-spacing:.5px;margin-bottom:6px;
   padding:4px 7px;background:#0d0b1c;border-left:3px solid #a37d20;line-height:1.5;}
 .brow .who i.own{font-style:normal;font-size:8px;color:#0a0814;background:#6ee7a8;
   padding:0 4px;margin-left:4px;vertical-align:1px;}
+.browBtns{display:flex;gap:4px;flex:none;}
+.browBtns .btn{width:42px;}
+.btn.danger{color:#ffd9de;border-color:#7a2a38;background:#2a1420;}
+.btn.danger:active{background:#3a1a26;}
+
+/* 甩卖层 */
+#sellLayer{z-index:76;background:#0b0918;
+  background-image:radial-gradient(circle at 50% 18%,#2a1220 0%,#0b0918 70%);}
+.sellHead{font-size:20px;letter-spacing:6px;color:#ff5c72;margin-bottom:7px;
+  text-shadow:0 0 16px rgba(255,92,114,.5);}
+.sellSub{font-size:10px;color:#9d93b8;line-height:1.8;text-align:center;
+  max-width:334px;margin-bottom:12px;letter-spacing:.3px;}
+.sellSub b{color:#ff9d2e;}
+.sellList{width:100%;max-width:330px;display:flex;flex-direction:column;gap:5px;
+  margin-bottom:10px;max-height:56vh;overflow-y:auto;}
+.sellRow{display:flex;align-items:center;gap:8px;background:#12102a;
+  border:2px solid #2b2449;padding:6px 8px;}
+.sellRow .snm{flex:1;min-width:0;font-size:11px;color:#e6e0f5;letter-spacing:.5px;}
+.sellRow .snm em{display:block;font-style:normal;font-size:8.5px;color:#6f678c;margin-top:2px;}
+.sellRow .spr{font-size:11px;color:#ffcf4d;text-align:right;white-space:nowrap;}
+.sellRow .spr s{display:block;font-size:8.5px;color:#ff9d2e;text-decoration:none;margin-top:2px;}
+.sellRow .btn{width:46px;flex:none;padding:6px 2px;font-size:10px;}
+.sellLock{font-size:9px;color:#ff9d2e;letter-spacing:1px;margin-bottom:10px;text-align:center;}
 .againBtn{font-family:inherit;font-size:13px;padding:11px 26px;letter-spacing:3px;cursor:pointer;
   background:linear-gradient(#4a3818,#2b2010);border:3px solid var(--gold);color:#ffe9a3;
   box-shadow:0 4px 0 #07060f;}
@@ -692,6 +730,8 @@ body{
 
         <div id="bondBox"></div>
 
+        <div id="optBox"></div>
+
         <div class="posBox" id="posBox"></div>
 
         <div class="info" id="invRule">价格每根 K 线动一次。杠杆放大盈亏，也把强平线拉近：
@@ -751,6 +791,14 @@ body{
         <div class="rollHint" id="rollHint">点 击 跳 过</div>
         <button class="againBtn" id="btnRollAgain" style="display:none;">再 来 一 次</button>
       </div>
+    </div>
+
+    <div class="cover" id="sellLayer">
+      <div class="sellHead" id="sellTitle">没 钱 了</div>
+      <div class="sellSub" id="sellSub"></div>
+      <div class="sellList" id="sellList"></div>
+      <div class="sellLock" id="sellLock">必须卖掉一件，才能继续。</div>
+      <button class="againBtn" id="btnSellClose">算 了</button>
     </div>
 
     <div class="cover" id="endLayer">
@@ -831,17 +879,18 @@ var MKTS = {
     fee:0.003, fund:0.003,
     desc:"一夜三倍，也一夜归零。别问，问就是信仰。"
   },
-  nasdaq: {
-    key:"nasdaq", name:"纳斯达克", tag:"美股", col:"#a98bff",
-    vol:0.019, drift:0.006, trend:0.014,
-    levs:[1,3,10], tMin:6, tMax:12,
-    shockP:0.14, shockMin:0.07, shockMax:0.18,
-    fee:0.002, fund:0.0012,
-    gapP:0.10, gapMin:0.012, gapMax:0.045,
-    desc:"白天看不见，晚上才开市。财报一出，跳空就是一刀。"
+  opt: {
+    key:"opt", name:"美股期权", tag:"期权", col:"#a98bff",
+    vol:0.020, drift:0.000, trend:0.006,
+    levs:[1], tMin:5, tMax:10,
+    shockP:0, shockMin:0, shockMax:0,
+    fee:0, fund:0,
+    opt:true, ernMin:4, ernMax:8,
+    gapP:0.05, gapMin:0.010, gapMax:0.030,
+    desc:"买的是权利，不是仓位。押的是财报，赌的是到期。"
   }
 };
-var TRACK_KEYS = ["bond","re","coin","nasdaq"];
+var TRACK_KEYS = ["bond","re","coin","opt"];
 
 /* 交易成就（收集向爽点） */
 var ACH = [
@@ -1337,13 +1386,14 @@ function newGame(origin){
     mkt: (function(){
       var o = {};
       TRACK_KEYS.forEach(function(k){
-        o[k] = {px:1, hist:[], trend:0, tt:6, chg:0, shock:0, drop:0, gap:0};
+        o[k] = {px:1, hist:[], trend:0, tt:6, chg:0, shock:0, drop:0, gap:0, ern:4};
       });
       return o;
     })(),
     pos: null,
     closing: false,
     bond: {allot: 0, pxAt: 0, cool: 0},
+    opt: {kind: 1, off: 0, exp: 6},
     invKey: "coin",
     lev: 3,
     dir: 1,
@@ -1642,8 +1692,12 @@ function render(){
   });
   $("sBorrow").textContent = leftDp > 0 ? ("还需脸面 " + leftDp) : "没人可借了";
   $("sGamble").textContent = "老虎机 · 大乐透";
-  if(S.pos){
+  if(S.pos && S.pos.type === "opt"){
+    $("sInvest").textContent = "期权 剩 " + S.pos.exp + " 根 · " + fmt(eqNow());
+  } else if(S.pos){
     $("sInvest").textContent = "持仓 " + fmt(eqNow()) + " · 爆仓率 " + Math.round(liqProb()*100) + "%";
+  } else if(S.invKey === "opt"){
+    $("sInvest").textContent = "财报 " + S.mkt.opt.ern + " 根后开奖";
   } else if(S.invKey === "bond"){
     $("sInvest").textContent = S.bond.allot > 0
       ? ("中签 " + S.bond.allot + " 份 · 待缴款")
@@ -1836,6 +1890,74 @@ function payBond(pct){
   afterAction();
 }
 
+var INV_RULE_DEF = null;
+var OPT_RULE = "你买的是<b>权利</b>，不是仓位：权利金付出去就没了，但亏损永远不会超过它。<br>" +
+  "每过一根 K 线，<b>时间价值就少一截</b>；到期日没穿过行权价，合约<b>直接归零</b>。<br>" +
+  "财报是排好的日程——那是唯一能翻十倍、也是唯一能一天亏光的机会。";
+
+/* --- 期权构建器：方向 / 行权价 / 到期 --- */
+function renderOptBox(){
+  var M = S.mkt.opt, o = S.opt;
+  if(!o){ o = S.opt = {kind:1, off:0, exp:6}; }
+  var K = optSelK();
+  var price = optSelPrice();
+  var breakeven = o.kind > 0 ? K * (1 + price) : K * (1 - price);
+  var need = (breakeven / M.px - 1) * 100;
+
+  function chip(attr, val, label, on){
+    return '<button class="chip' + (on ? " on" : "") + '" ' + attr + '="' + val + '">' +
+           label + '</button>';
+  }
+
+  var h = "";
+  h += '<div class="optRow"><span class="optLab">方向</span>' +
+       '<div class="chipRow" style="margin:0;flex:1">' +
+       chip("data-okind", 1, "看涨 CALL", o.kind === 1) +
+       chip("data-okind", -1, "看跌 PUT", o.kind === -1) + '</div></div>';
+
+  var kr = "";
+  OPT.offs.forEach(function(off){
+    var itm = o.kind > 0 ? (off < 0) : (off > 0);
+    var lab = off === 0 ? "平值" : ((itm ? "实" : "虚") + Math.abs(Math.round(off*100)) + "%");
+    kr += chip("data-ooff", off, lab, Math.abs(o.off - off) < 1e-9);
+  });
+  h += '<div class="optRow"><span class="optLab">行权</span>' +
+       '<div class="chipRow" style="margin:0;flex:1">' + kr + '</div></div>';
+
+  var tr = "";
+  OPT.terms.forEach(function(t){
+    tr += chip("data-oterm", t, t + " 根", o.exp === t);
+  });
+  h += '<div class="optRow"><span class="optLab">到期</span>' +
+       '<div class="chipRow" style="margin:0;flex:1">' + tr + '</div></div>';
+
+  h += '<div class="optSum">' +
+    '<div><span>行权价</span><b>' + K.toFixed(3) + '</b></div>' +
+    '<div><span>权利金率</span><b style="color:#ffcf4d">' + (price*100).toFixed(1) + '%</b></div>' +
+    '<div><span>盈亏平衡</span><b>' + breakeven.toFixed(3) + '</b></div>' +
+    '<div><span>需要' + (o.kind > 0 ? "涨" : "跌") + '</span><b style="color:' +
+      (Math.abs(need) > 12 ? "#ff5c72" : "#c3b9dd") + '">' +
+      (need > 0 ? "+" : "") + need.toFixed(1) + '%</b></div>' +
+    '</div>';
+
+  // 赔率预告：财报跳空后的真实倍数（含财报后波动率崩塌）
+  var inErn = (o.exp >= M.ern);
+  var mv = inErn ? 0.30 : 0.10;
+  var px2 = o.kind > 0 ? M.px * (1 + mv) : M.px * (1 - mv);
+  var mult = optVal(K, o.kind, Math.max(1, o.exp - 1), px2, 5, MKTS.opt.vol) / price;
+  h += '<div class="optBig">' + (inErn
+      ? ("若财报跳" + (o.kind > 0 ? "+" : "-") + "30% → ×" + (mult >= 99 ? "99+" : mult.toFixed(1)))
+      : ("一根内" + (o.kind > 0 ? "涨" : "跌") + "10% → ×" + (mult >= 99 ? "99+" : mult.toFixed(1)))) +
+    '</div>';
+
+  h += '<div class="optWarn">' + (M.ern <= 2
+      ? "财报还有 " + Math.max(1, M.ern) + " 根就开奖。这个权利金，就是拿来赌它的。"
+      : "财报 " + M.ern + " 根后开奖 · 到期还剩 " + o.exp + " 根，时间价值每根都在掉。") +
+      (S.pos ? "<br>持仓中：只能按原合约加仓。" : "") + '</div>';
+
+  $("optBox").innerHTML = h;
+}
+
 function renderMarket(){
   if(!S) return;
   var k = S.invKey, C = MKTS[k], M = S.mkt[k];
@@ -1854,11 +1976,20 @@ function renderMarket(){
   $("mkTabs").innerHTML = tabs;
 
   var isBond = (k === "bond");
-  $("levWrap").style.display = isBond ? "none" : "";
-  $("dirRow").style.display = isBond ? "none" : "";
+  var isOpt  = (k === "opt");
+  var holdOpt = !!(S.pos && S.pos.type === "opt");
+  $("levWrap").style.display = (isBond || isOpt) ? "none" : "";
+  $("dirRow").style.display = (isBond || isOpt) ? "none" : "";
   $("invBtnsRow").style.display = isBond ? "none" : "";
   $("bondBox").style.display = isBond ? "block" : "none";
+  $("optBox").style.display = (isOpt && !holdOpt) ? "block" : "none";
   if(isBond) renderBondBox();
+  if(isOpt && !holdOpt) renderOptBox();
+
+  $("bInvHalf").textContent = isOpt ? (holdOpt ? "加 仓 一 半" : "买 入 一 半") : "加仓 一半";
+  $("bInvAll").textContent  = isOpt ? (holdOpt ? "加 满" : "全 仓 买 入") : "梭 哈";
+  if(INV_RULE_DEF === null) INV_RULE_DEF = $("invRule").innerHTML;
+  $("invRule").innerHTML = isOpt ? OPT_RULE : INV_RULE_DEF;
 
   // 杠杆
   var lr = "";
@@ -1881,9 +2012,16 @@ function renderMarket(){
 
   // 趋势
   var tl = $("mkTrend");
-  tl.textContent = (C.safe ? "无风险 · 慢慢来" : trendName(M.trend)) +
-                   " ｜ 单根波动 ±" + (C.vol*100).toFixed(1) + "%";
-  tl.className = "mkTrend" + (C.safe ? "" : (M.trend > 0 ? " up" : (M.trend < 0 ? " dn" : "")));
+  if(isOpt){
+    tl.textContent = "财报 " + M.ern + " 根后开奖 ｜ " +
+                     (M.trend > 0 ? "市场偏多" : (M.trend < 0 ? "市场偏空" : "方向不明")) +
+                     " ｜ 单根 ±" + (C.vol*100).toFixed(1) + "%";
+    tl.className = "mkTrend" + (M.ern <= 2 ? " up" : "");
+  } else {
+    tl.textContent = (C.safe ? "无风险 · 慢慢来" : trendName(M.trend)) +
+                     " ｜ 单根波动 ±" + (C.vol*100).toFixed(1) + "%";
+    tl.className = "mkTrend" + (C.safe ? "" : (M.trend > 0 ? " up" : (M.trend < 0 ? " dn" : "")));
+  }
 
   // 价格
   $("chPx").textContent = M.px.toFixed(M.px < 10 ? 3 : 2);
@@ -1894,6 +2032,9 @@ function renderMarket(){
   // 持仓明细
   var pb = $("posBox");
   if(isBond && !S.pos){
+    pb.style.display = "none";
+    pb.innerHTML = "";
+  } else if(isOpt && !S.pos){
     pb.style.display = "none";
     pb.innerHTML = "";
   } else if(!S.pos){
@@ -1925,6 +2066,24 @@ function renderMarket(){
         '<div><span>现净值</span><b style="color:#8d84ac">' + M.px.toFixed(1) + '</b></div>' +
       '</div>' +
       '<div class="posNote">缴款净值 ' + bp.entry.toFixed(1) + ' · 无杠杆 · 不会强平</div>';
+  } else if(S.pos && S.pos.type === "opt"){
+    var op = S.pos, oeq = eqNow(), opnl = oeq - op.margin;
+    var orat = op.margin > 0 ? opnl / op.margin : 0;
+    var theta = oeq - op.units * optVal(op.K, op.kind, Math.max(0, op.exp - 1),
+                                        M.px, M.ern, MKTS.opt.vol);
+    pb.style.display = "";
+    pb.innerHTML =
+      '<div class="posGrid">' +
+        '<div><span>合约</span><b style="color:#a98bff">' +
+          (op.kind > 0 ? "看涨" : "看跌") + ' ' + op.K.toFixed(3) + '</b></div>' +
+        '<div><span>剩余到期</span><b style="color:' + (op.exp <= 2 ? "#ff5c72" : "#c3b9dd") + '">' +
+          op.exp + ' 根</b></div>' +
+        '<div><span>权利金市值</span><b style="color:#ffcf4d">' + fmt(oeq) + '</b></div>' +
+        '<div><span>浮动盈亏</span><b style="color:' + (opnl >= 0 ? "#ff5c72" : "#6ee7a8") + '">' +
+          (opnl >= 0 ? "+" : "-") + fmt(Math.abs(opnl)) + ' (' + (orat*100).toFixed(0) + '%)</b></div>' +
+      '</div>' +
+      '<div class="posNote">每根蒸发时间价值 -' + fmt(Math.max(0, theta)) +
+        ' · 到期没过行权价就归零 · 最多亏 ' + fmt(op.cost) + '</div>';
   } else {
     var p = S.pos, eq = eqNow(), lp = liqPrice(p), prob = liqProb();
     var fpnl = eq - p.margin;
@@ -1975,11 +2134,17 @@ function drawChart(){
   var hi = -Infinity, lo = Infinity;
   hist.forEach(function(b){ if(b.h>hi)hi=b.h; if(b.l<lo)lo=b.l; });
   if(S.pos && S.pos.track === k){
-    var lp0 = liqPrice(S.pos), ep0 = S.pos.entry;
-    if(lp0 > hi) hi = lp0;
-    if(lp0 < lo) lo = lp0;
-    if(ep0 > hi) hi = ep0;
-    if(ep0 < lo) lo = ep0;
+    if(S.pos.type === "opt"){
+      var kk = S.pos.K;
+      if(kk > hi) hi = kk;
+      if(kk < lo) lo = kk;
+    } else {
+      var lp0 = liqPrice(S.pos), ep0 = S.pos.entry;
+      if(lp0 > hi) hi = lp0;
+      if(lp0 < lo) lo = lp0;
+      if(ep0 > hi) hi = ep0;
+      if(ep0 < lo) lo = ep0;
+    }
   }
   var pad = (hi - lo) * 0.12;
   if(!(pad > 0)) pad = hi * 0.05;
@@ -2001,8 +2166,19 @@ function drawChart(){
     g.fillRect(Math.round(x - bw/2), Math.round(top), Math.max(1, Math.round(bw)), Math.max(1, Math.round(bot - top)));
   }
 
-  // 强平线
-  if(S.pos && S.pos.track === k){
+  // 行权线（期权）/ 强平线（合约）
+  if(S.pos && S.pos.track === k && S.pos.type === "opt"){
+    var ky = Y(S.pos.K);
+    if(ky > -20 && ky < h+20){
+      g.strokeStyle = "#a98bff"; g.lineWidth = 1; g.setLineDash([4,3]);
+      g.beginPath(); g.moveTo(0, ky+.5); g.lineTo(w, ky+.5); g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = "#a98bff";
+      g.font = "9px monospace";
+      g.fillText("行权 " + S.pos.K.toFixed(3), 2, Math.max(9, ky - 3));
+    }
+  }
+  if(S.pos && S.pos.track === k && S.pos.type !== "opt"){
     var ly = Y(liqPrice(S.pos));
     if(ly > -20 && ly < h+20){
       g.strokeStyle = "#ff5c72"; g.lineWidth = 1; g.setLineDash([3,3]);
@@ -2555,11 +2731,13 @@ function renderSpend(){
   $("spendList").innerHTML = list.map(function(a){
     var bought = !!S.assets[a.id];
     var can = !bought && S.gold >= a.price;
+    var btn = bought
+      ? '<div class="browBtns"><button class="btn small" disabled>已 买</button>' +
+        '<button class="btn small danger" data-sellopen="1">甩卖</button></div>'
+      : '<button class="btn small" data-buy="' + a.id + '"' + (can ? '' : ' disabled') + '>买</button>';
     return '<div class="brow">' +
       '<div class="who"><b>' + a.name + (bought ? '<i class="own">已有</i>' : '') + '</b>' +
-        '<span>' + fmtFull(a.price) + ' 元 · ' + a.desc + '</span></div>' +
-      '<button class="btn small" data-buy="' + a.id + '"' + (can ? '' : ' disabled') + '>' +
-        (bought ? '已 买' : '买') + '</button></div>';
+        '<span>' + fmtFull(a.price) + ' 元 · ' + a.desc + '</span></div>' + btn + '</div>';
   }).join("");
 }
 
@@ -2585,8 +2763,88 @@ function buyAsset(id){
   toast("资产 · " + a.name + " —— 已计入身价 " + fmtFull(a.price));
   say(a.line, "消费");
 
+  S.graceBroke = 1;
   renderSpend();
   afterAction();
+}
+
+/* --- 甩卖：急用钱时按随机折扣出清 --- */
+var sellQuotes = {};
+
+function rollSellQuotes(forced){
+  sellQuotes = {};
+  ownedAssets().forEach(function(a){
+    // 主动卖能谈价（3.5~7 折），被逼卖只能任人开价（1~4.5 折）
+    var lo = forced ? 0.10 : 0.35, hi = forced ? 0.45 : 0.70;
+    var disc = rnd(lo, hi);
+    sellQuotes[a.id] = { disc: disc, price: Math.max(50, Math.floor(a.price * disc)) };
+  });
+}
+
+function renderSellLayer(forced){
+  if(!S) return;
+  var own = ownedAssets();
+  $("sellTitle").textContent = forced ? "没 钱 了" : "甩 卖";
+  $("sellTitle").style.color = forced ? "#ff5c72" : "#ffcf4d";
+  $("sellSub").innerHTML = forced
+    ? ("卡里只剩 " + fmtFull(Math.max(0, Math.floor(S.gold))) + " 元，明天的饭钱都没有。<br>" +
+       "只能变卖一件家当。买家知道你现在急，价钱由他开——<b>这一刀躲不掉。</b>")
+    : ("急着用钱，就只能贱卖。折扣是随机的。<br>主动出手还能谈一谈，<b>被逼到墙角就只能任人宰割。</b>");
+
+  $("sellList").innerHTML = own.map(function(a){
+    var q = sellQuotes[a.id] || { disc: 0.4, price: Math.floor(a.price * 0.4) };
+    return '<div class="sellRow">' +
+      '<div class="snm">' + a.name + '<em>原价 ' + fmtFull(a.price) + '</em></div>' +
+      '<div class="spr">' + fmtFull(q.price) + '<s>' + (q.disc*10).toFixed(1) + ' 折</s></div>' +
+      '<button class="btn small danger" data-sell="' + a.id + '">卖</button></div>';
+  }).join("");
+
+  $("sellLock").style.display = forced ? "" : "none";
+  $("btnSellClose").style.display = forced ? "none" : "";
+}
+
+function showSellLayer(forced){
+  if(!S || S.ended) return;
+  if(!ownedAssets().length) return;
+  S.sellOpen = !!forced;
+  rollSellQuotes(!!forced);
+  renderSellLayer(!!forced);
+  $("sellLayer").classList.add("on");
+  if(forced){ sfx("bad"); shake(); flashRed(); }
+  else sfx("tap");
+}
+
+function closeSellLayer(){
+  if(S) S.sellOpen = false;
+  $("sellLayer").classList.remove("on");
+}
+
+function sellAsset(id){
+  if(!S || S.ended) return;
+  var a = assetById(id);
+  if(!a || !S.assets[id]) return;
+  var q = sellQuotes[id];
+  if(!q){ rollSellQuotes(!!S.sellOpen); q = sellQuotes[id]; }
+  if(!q) return;
+
+  var forced = !!S.sellOpen;
+  S.assets[id] = 0;
+  S.gold += q.price;
+
+  addLog("⌁ 甩卖 " + a.name + " +" + fmt(q.price) + "（" + (q.disc*10).toFixed(1) + " 折）", "#ff9d2e");
+  sfx("coin"); shake();
+  var c = spriteCenter();
+  spawn(c.x, c.y, 20, {color:"255,157,46", spread:14, up:9, life:72, size:3});
+  floatText("+" + fmt(q.price), "gold", null, null);
+  toast("甩卖 · " + a.name + " · " + (q.disc*10).toFixed(1) + " 折");
+  say(forced
+    ? ("你把「" + a.name + "」的钥匙交出去，接过一沓现金。对方笑了笑，说了句「急用啊」。")
+    : ("「" + a.name + "」出手了。你算了算亏掉的那部分，没敢再算第二遍。"), "甩卖");
+
+  drawAssets();
+  closeSellLayer();
+  render();
+  if($("pSpend").classList.contains("on")) renderSpend();
 }
 
 /* =========================================================
@@ -2611,10 +2869,73 @@ function healPrice(){ return Math.max(260, Math.floor(S.gold*0.10)); }
 function dignityPrice(){ return Math.max(400, Math.floor(S.gold*0.06)); }
 function comboMul(){ return 1 + Math.min(S.combo, TUNE.comboCap) * TUNE.comboGain; }
 
+/* --- 期权定价 ---
+   波动率 = 日常波动 + 到期窗口内的财报跳跃（这是期权真正的风险来源）。
+   财报越近，隐含波动率越高，权利金越贵；财报一过，IV 崩塌 —— 买方就算方向
+   对了，也可能亏在「买贵了」上。这就是它和合约最本质的区别：
+   合约是线性强平，期权是「非线性赔率 + 时间是你的敌人」。 */
+var OPT = {
+  spread : 0.035,     // 买卖价差（按权利金收）
+  ivMul  : 1.10,      // 隐含波动率相对真实波动的溢价
+  sigmaJ : 0.10,      // 单次财报跳跃的波动率
+  gapAvg : 6,         // 财报的平均间隔（回合）
+  minPrem: 0.002,     // 最低报价，防止深度虚值出现 0 成本合约
+  driftK : 0.75,      // 定价里认多少「当前趋势」，1 = 完全认，越小越偏向均值回归
+  terms  : [3,6,12],
+  offs   : [-0.06,-0.03,0,0.03,0.06]
+};
+
+/* 正态分布 CDF（Abramowitz-Stegun 近似） */
+function optNorm(x){
+  var sg = x < 0 ? -1 : 1, ax = Math.abs(x) / Math.SQRT2;
+  var t = 1 / (1 + 0.3275911 * ax);
+  var y = 1 - ((((1.061405429*t - 1.453152027)*t + 1.421413741)*t
+            - 0.284496736)*t + 0.254829592)*t*Math.exp(-ax*ax);
+  return 0.5 * (1 + sg * y);
+}
+/* 到期窗口内的总波动率：日常波动（均匀分布，方差 = vol²/3）+ 财报跳跃 */
+function optSigma(term, tErn, vol){
+  if(term <= 0) return 0;
+  var v = vol * vol / 3 * term;
+  if(term >= tErn){
+    var n = 1 + (term - tErn) / OPT.gapAvg;
+    v += n * OPT.sigmaJ * OPT.sigmaJ;
+  }
+  return Math.sqrt(v) * OPT.ivMul;
+}
+/* 报价：off = 行权价/现价 − 1，返回「每 1 元名义本金」的权利金 */
+function optQuote(off, kind, term, tErn, vol){
+  var K = 1 + off;
+  if(term <= 0){
+    return kind > 0 ? Math.max(0, 1/K - 1) : Math.max(0, 1 - 1/K);
+  }
+  var sg = optSigma(term, tErn, vol);
+  if(sg < 1e-5) return Math.max(0, kind > 0 ? 1/K - 1 : 1 - 1/K);
+  // 市场对「当前趋势」的定价：远期价格里带上趋势的漂移
+  var tr = (S && S.mkt && S.mkt.opt ? S.mkt.opt.trend : 0);
+  var F = Math.exp(OPT.driftK * tr * MKTS.opt.trend * Math.min(term, 7));
+  var d1 = (Math.log(F/K) + 0.5*sg*sg) / sg, d2 = d1 - sg;
+  var v = kind > 0 ? F*optNorm(d1) - K*optNorm(d2)
+                   : K*optNorm(-d2) - F*optNorm(-d1);
+  return Math.max(v, 0);
+}
+/* 某个持仓在现价下的市值比例 */
+function optVal(K, kind, exp, px, tErn, vol){
+  return Math.max(OPT.minPrem, optQuote(K/px - 1, kind, exp, tErn, vol));
+}
+function optSelK(){ return S.mkt.opt.px * (1 + ((S.opt && S.opt.off) || 0)); }
+function optSelPrice(){
+  return optVal(optSelK(), S.opt.kind, S.opt.exp, S.mkt.opt.px,
+                S.mkt.opt.ern, MKTS.opt.vol) * (1 + OPT.spread);
+}
+
 /* --- 市场与持仓 --- */
 function eqNow(){
   if(!S || !S.pos) return 0;
   var p = S.pos, M = S.mkt[p.track];
+  if(p.type === "opt"){
+    return Math.max(0, p.units * optVal(p.K, p.kind, p.exp, M.px, M.ern, MKTS.opt.vol));
+  }
   var r = p.dir * (M.px / p.entry - 1);       // 价格相对建仓价的方向性涨跌
   return Math.max(0, p.margin * (1 + p.lev * r));  // 杠杆线性放大
 }
@@ -2639,6 +2960,7 @@ function liqChance(C, M, thr, dir){
 function liqProb(){
   if(!S || !S.pos) return 0;
   var p = S.pos, C = MKTS[p.track], M = S.mkt[p.track];
+  if(p.type === "opt") return 0;          // 期权没有强平，只有到期
   if(C.safe || p.lev <= 1) return 0;
   return liqChance(C, M, liqPrice(p) / M.px - 1, p.dir);
 }
@@ -2663,6 +2985,8 @@ function seedMarkets(){
   TRACK_KEYS.forEach(function(k){
     var C = MKTS[k], M = S.mkt[k];
     M.px = C.px0 || 1; M.hist = []; M.trend = 0; M.tt = ri(C.tMin, C.tMax); M.chg = 0;
+    M.gap = 0; M.shock = 0; M.drop = 0;
+    M.ern = C.opt ? ri(C.ernMin, C.ernMax) : 0;
     for(var i=0;i<16;i++){
       var o = M.px;
       M.px = Math.max(1e-4, o * (1 + rnd(-C.vol*0.8, C.vol*0.8) + C.drift*0.4));
@@ -2718,15 +3042,18 @@ function afterAction(){
     }
 
     if(k === posed && M.shock){
-      var isNas = (k === "nasdaq");
-      var tag = isNas ? (M.shock > 0 ? "财报超预期" : "财报暴雷")
+      var isNas = (k === "opt");
+      var tag = isNas ? ((M.epic ? "史诗级" : "") + (M.shock > 0 ? "财报超预期" : "财报暴雷"))
                       : (M.shock > 0 ? "拉盘" : "插针");
       addLog((M.shock > 0 ? "▲ " : "▼ ") + tag + " " +
              (M.chg > 0 ? "+" : "") + (M.chg*100).toFixed(1) + "%",
              M.shock > 0 ? "#ff5c72" : "#6ee7a8");
       if(!marketMsg) marketMsg = {t: isNas
-        ? (M.shock > 0 ? "财报出来，盘后直接跳涨。你盯着那根阳线，手心在出汗。"
-                       : "财报暴雷。开盘就跳空低走，连给你反应的时间都没有。")
+        ? (M.epic
+            ? (M.shock > 0 ? "财报炸了。盘后一路顶到涨停，你盯着账户里那串数字，笑出了声。"
+                           : "史诗级暴雷。开盘直接腰斩，你的合约在一瞬间变成了废纸。")
+            : (M.shock > 0 ? "财报出来，盘后直接跳涨。你盯着那根阳线，手心在出汗。"
+                           : "财报暴雷。开盘就跳空低走，连给你反应的时间都没有。"))
         : (M.shock > 0 ? "一根大阳线捅上去，群里全在喊「上车」。你的手指悬在平仓键上。"
                        : "一根针插到底，强平单连成一片。你的手在抖。"), w: isNas ? "财报" : "行情"};
     }
@@ -2817,6 +3144,18 @@ function checkEnd(){
     }
     endGame("hp"); return;
   }
+  // 现金归零、又没有任何持仓：只能卖家当（强制，必须选一件）
+  var grace = S.graceBroke; S.graceBroke = 0;
+  if(!grace && S.gold < 1 && !S.pos && !S.sellOpen && !S.sellTimer &&
+     ownedAssets().length && !$("sellLayer").classList.contains("on")){
+    S.sellTimer = setTimeout(function(){
+      if(!S) return;
+      S.sellTimer = null;
+      if(!S.ended && S.gold < 1 && !S.pos && ownedAssets().length &&
+         !$("endLayer").classList.contains("on")) showSellLayer(true);
+    }, 650);
+  }
+
   if(S.dp <= 0){
     if(S.item === "heirloom" && consumeItem("heirloom")){
       // 典当的代价：债清了，但你手上的现钱要折掉一半
@@ -3173,7 +3512,7 @@ function resolveGamble(bet, outcome){
 /* 一根 K 线：趋势 + 噪声 + 插针拉盘 + 空投 */
 function stepOne(k){
   var C = MKTS[k], M = S.mkt[k];
-  M.shock = 0; M.drop = 0; M.trendTurn = 0;
+  M.shock = 0; M.drop = 0; M.trendTurn = 0; M.epic = 0;
 
   M.tt -= 1;
   if(M.tt <= 0 || Math.random() < 0.02){
@@ -3200,6 +3539,21 @@ function stepOne(k){
     else if(r < C.shockP){ ret = rnd(C.shockMin * 0.9, C.shockMax * 0.8); M.shock = 1; }
   }
 
+  // 期权盘：财报是「排好的日程」，不是随机插针 —— 所以你能提前埋伏
+  if(C.opt){
+    M.ern = (M.ern == null ? ri(C.ernMin, C.ernMax) : M.ern) - 1;
+    if(M.ern <= 0){
+      var beat = Math.random() < 0.5;
+      var epic = Math.random() < 0.08;              // 史诗级财报：一夜十倍的来源
+      var mag = epic ? rnd(0.26, 0.42)
+                     : (beat ? rnd(0.07, 0.19) : rnd(0.07, 0.17));
+      ret = beat ? mag : -mag;
+      M.shock = beat ? 1 : -1;
+      M.epic = epic ? 1 : 0;
+      M.ern = ri(C.ernMin, C.ernMax);
+    }
+  }
+
   var o = M.px;                       // 跳空后的开盘价
   M.px = Math.max(1e-4, o * (1 + ret));
   M.chg = M.px / pxStart - 1;         // 含跳空的真实涨跌幅
@@ -3220,9 +3574,48 @@ function stepOne(k){
   return M;
 }
 
+/* 期权结算：只走时间，不会强平；到期按内在价值兑付或作废 */
+function settleOpt(p){
+  var M = S.mkt.opt;
+  p.exp -= 1;                                   // 时间流逝，一天少一天
+
+  if(p.exp <= 0){
+    var intr = p.kind > 0 ? Math.max(0, M.px / p.K - 1) : Math.max(0, 1 - M.px / p.K);
+    var back = Math.floor(p.units * intr);
+    var paid = Math.floor(p.cost);
+    var nm = p.kind > 0 ? "看涨" : "看跌";
+    S.pos = null;
+    S.streak = 0;
+    S.gold += back;
+
+    if(back > 0){
+      addLog("⌛ 到期行权 +" + fmt(back) + " · " + nm + " " + p.K.toFixed(3), "#ffcf4d");
+      sfx("win"); shake();
+      floatText("行权 +" + fmt(back), "huge gold", null, null);
+      var rr = paid > 0 ? back / paid : 0;
+      if(rr >= 2.5) unlock("x3"); else if(rr >= 1) unlock("double");
+      return {t:"到期日到了。指数穿过行权价，这张纸变成了钱：+" + fmt(back) + "。", w:"到期行权"};
+    }
+    addLog("⌛ 到期作废 -" + fmt(paid), "#6ee7a8");
+    sfx("lose");
+    floatText("到期归零 -" + fmt(paid), "red", null, null);
+    if(paid >= 1) unlock("cut");
+    return {t:"到期日到了。指数没碰到行权价，合约变成一张废纸。你把它从自选里删掉。", w:"到期"};
+  }
+
+  var eq = eqNow();
+  var d = eq - p.lastEq;
+  p.lastEq = eq;
+  if(eq > p.peak) p.peak = eq;
+  if(d > 0.0001) S.streak += 1; else S.streak = 0;
+  showPnl(d, p.margin > 0 ? d / p.margin : 0);
+  return null;
+}
+
 /* 持仓结算：先判强平，再记浮动盈亏 */
 function settle(){
   var p = S.pos, C = MKTS[p.track], M = S.mkt[p.track];
+  if(p.type === "opt") return settleOpt(p);
   var lp = liqPrice(p);
   var dead = p.dir > 0 ? (M.px <= lp) : (M.px >= lp);
 
@@ -3319,6 +3712,7 @@ function investIn(frac){
   }
   var amt = Math.floor(S.gold * frac);
   if(amt < 100){ say("这点钱投进去，连手续费都不够。", "交易"); sfx("bad"); return; }
+  if(k === "opt"){ investOpt(amt); return; }
 
   setScene("tower");
   showNpc("boss");
@@ -3361,10 +3755,6 @@ function investIn(frac){
       re:   ["你按三成首付撬了一套房。月供比你工资还高，但你签了字。",
              "售楼处的人说：再不定就没了。",
              "中介给你看了三张图：两张效果图，一张工地。"],
-      nasdaq: ["你在凌晨买入纳斯达克。屏幕那头的太阳还没出来。",
-               "美股开盘那一刻，你的手机在枕头边亮了一下。",
-               "财报季。你把闹钟定在凌晨三点半，然后关掉了。",
-               "你按下了" + (S.dir > 0 ? "多" : "空") + "单，" + S.lev + " 倍。跳空的时候你才知道厉害。"],
       coin: ["你在合约里开了 " + S.lev + " 倍" + (S.dir > 0 ? "多" : "空") +
              "。手有点抖，但你没关掉它。",
              "你按下了" + (S.dir > 0 ? "多" : "空") + "单。" + S.lev + " 倍杠杆，强平价就在下面 " +
@@ -3377,6 +3767,67 @@ function investIn(frac){
 
   render();
   afterAction();
+}
+
+/* 买入期权：付权利金，锁定行权价与到期日 */
+function investOpt(amt){
+  var M = S.mkt.opt, o = S.opt;
+  if(!o){ o = S.opt = {kind:1, off:0, exp:6}; }
+  if(amt < 200){ say("这点钱连一张合约都买不到。", "期权"); sfx("bad"); return; }
+
+  var K = +(M.px * (1 + o.off)).toFixed(4);
+  var price = optVal(K, o.kind, o.exp, M.px, M.ern, MKTS.opt.vol) * (1 + OPT.spread);
+  var nm = o.kind > 0 ? "看涨" : "看跌";
+
+  setScene("tower"); showNpc("boss");
+  S.stat.invest += 1;
+
+  if(S.pos){
+    var p = S.pos;
+    if(p.type !== "opt"){
+      say("手上还有别的仓位。先平掉它，再买期权。", "期权");
+      sfx("bad");
+      return;
+    }
+    var addPx = optVal(p.K, p.kind, p.exp, M.px, M.ern, MKTS.opt.vol) * (1 + OPT.spread);
+    S.gold -= amt;
+    p.units += amt / addPx;
+    p.cost += amt; p.margin += amt; p.init = p.cost;
+    p.lastEq = eqNow();
+    sfx("coin");
+    addLog("＋ 加仓 " + fmt(amt) + " · 权利金 " + (addPx*100).toFixed(1) +
+           "% · 剩 " + p.exp + " 根", "#63d7ff");
+    floatText("加仓 " + fmt(amt), "cyan", null, null);
+    say("你又买了一批同样的合约，成本摊到 " + (addPx*100).toFixed(1) +
+        "%，到期还是那 " + p.exp + " 根。", "期权");
+    render(); afterAction();
+    return;
+  }
+
+  S.gold -= amt;
+  S.pos = {type:"opt", track:"opt", kind:o.kind, K:K, exp:o.exp,
+           units: amt / price, margin: amt, cost: amt,
+           lastEq: 0, peak: amt, init: amt, opened: S.turn};
+  S.pos.lastEq = eqNow();
+
+  var be = o.kind > 0 ? K * (1 + price) : K * (1 - price);
+  addLog("● 买入 " + nm + " " + K.toFixed(3) + " · " + o.exp + " 根到期 · 权利金 " +
+         fmt(amt), "#a98bff");
+  addLog("  盈亏平衡 " + be.toFixed(3) + " · 最大亏损 " + fmt(amt), "#8d84ac");
+  unlock("open");
+  sfx("big");
+  floatText("买入期权 " + fmt(amt), "cyan", null, null);
+
+  var ls = o.kind > 0
+    ? ["你买了一张看涨。到期日印在上面，像一张有截止时间的彩票。",
+       "做市商报了个价，你按了下去。钱出去了，权利到手了。",
+       "你算了一遍盈亏平衡点，然后又算了一遍，怕自己算错。"]
+    : ["你买了一张看跌。别人在等涨，你在等一根断头铡。",
+       "权利金不贵。贵的是你等它掉下去的那几根 K 线。",
+       "你把「看跌」两个字念了一遍，觉得有点背叛所有人。"];
+  say(ls[ri(0, ls.length - 1)], "期权");
+
+  render(); afterAction();
 }
 
 /* 平仓落袋 */
@@ -3450,6 +3901,12 @@ function finishClose(){
     sfx("lose");
     floatText("-" + fmt(Math.abs(diff)), "red", null, null);
     msg = "割了。你盯着那条走过的线，觉得它还会回来。";
+  }
+
+  if(p.type === "opt"){
+    msg = ratio >= 0
+      ? "你把合约卖回给做市商。剩下的时间，不属于你了。"
+      : "你把合约挂出去，成交价比最后一次报价还低。时间不站在你这边。";
   }
 
   setScene("tower");
@@ -3854,6 +4311,9 @@ function startGame(originId){
 }
 
 function restart(){
+  if(S) S.sellTimer = null;
+  sellQuotes = {};
+  if($("sellLayer")) $("sellLayer").classList.remove("on");
   $("endLayer").classList.remove("on");
   $("rollLayer").classList.remove("on");
   cancelAnimationFrame(rollRaf);
@@ -3910,9 +4370,20 @@ function init(){
     renderSpend();
   });
   $("pSpend").addEventListener("click", function(e){
+    var sOpen = e.target.closest("[data-sellopen]");
+    if(sOpen){ showSellLayer(false); return; }
     var b = e.target.closest("[data-buy]");
     if(!b || b.disabled) return;
     buyAsset(b.getAttribute("data-buy"));
+  });
+
+  // 甩卖层
+  $("sellList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-sell]");
+    if(b) sellAsset(b.getAttribute("data-sell"));
+  });
+  $("btnSellClose").addEventListener("click", function(){
+    closeSellLayer(); sfx("tap");
   });
 
   // 面板关闭
@@ -3980,6 +4451,20 @@ function init(){
   });
   $("bInvHalf").addEventListener("click", function(){ investIn(0.5); });
   $("bInvAll").addEventListener("click", function(){ investIn(1); });
+  $("optBox").addEventListener("click", function(e){
+    if(!S || S.ended) return;
+    var k1 = e.target.closest("[data-okind]");
+    var o1 = e.target.closest("[data-ooff]");
+    var t1 = e.target.closest("[data-oterm]");
+    if(!k1 && !o1 && !t1) return;
+    if(S.pos){ say("持仓中，合约锁定了。要换就得先平仓。", "期权"); sfx("bad"); return; }
+    if(k1) S.opt.kind = parseFloat(k1.getAttribute("data-okind"));
+    if(o1) S.opt.off = parseFloat(o1.getAttribute("data-ooff"));
+    if(t1) S.opt.exp = parseInt(t1.getAttribute("data-oterm"), 10);
+    sfx("tap");
+    renderMarket();
+  });
+
   $("bondBox").addEventListener("click", function(e){
     var d = e.target.closest("[data-bdraw]");
     if(d) { drawBond(); return; }
